@@ -15,7 +15,7 @@ def md(s):
     s = str(s or "")
     s = re.sub(r"【(.+?)】", r"**\1**", s)
     s = re.sub(r"〔(.+?)〕", r"**\1**", s)
-    return s.replace("|", "\\|").replace("\n", " ")
+    return s.replace("|", "\\|").replace("\n", "<br>")
 
 
 def main(path):
