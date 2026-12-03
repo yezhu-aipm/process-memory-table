@@ -9,8 +9,8 @@
     "mode": "process" 或 "structure"（默认 process）,
     "stages": [{"name": "阶段名 / 分层名", "note": "一句话说明",
                 "modules": [
-                  process 模式：{"module": "", "work": "核心工作，用【】高亮", "hook": "〔场景动作〕：解释", "output": "关键产出", "official": "可选"}
-                  structure 模式：{"module": "", "role": "作用", "tips": "要点，用【】高亮", "pitfalls": "反例", "hook": "〔场景物件〕：解释", "official": "可选"}
+                  process 模式：{"module": "", "work": "核心工作，用【】高亮", "hook": "〔场景动作〕：解释", "output": "关键产出", "done": "完成标准：做到什么程度算完成", "official": "可选"}
+                  structure 模式：{"module": "", "role": "功能", "tips": "要点，用【】高亮", "pitfalls": "反例", "hook": "〔场景物件〕：解释", "official": "可选"}
                 ]}],
     "extras": [{"title": "", "lead": "", "headers": ["", ""], "rows": [["", ""]], "foot": "可选"},
                {"title": "", "lead": "", "code": "可复制的模板或代码，渲染为带复制按钮的代码块"}],
@@ -51,6 +51,7 @@ button[aria-pressed=true]{background:var(--stage);color:#fff;border-color:var(--
 .big tr.g0 td.md{background:var(--teal)}.big tr.g1 td.md{background:var(--brown)}
 .big tr.last td{border-bottom-style:solid;border-bottom-width:2px}
 .big td.rl{font-weight:700;color:var(--hl);width:170px}.big td.pf{font-size:14px;color:var(--mut)}
+.big td.dn{font-size:14px;width:220px}
 .big td.out{text-align:center;font-weight:700;color:var(--hl);width:190px}.big td.of{font-size:14px;color:var(--mut);width:260px}
 .big .ofc{display:none}.show .ofc{display:table-cell}
 .sm{width:100%;border-collapse:collapse;font-size:15px;background:var(--cell)}
@@ -61,7 +62,7 @@ button[aria-pressed=true]{background:var(--stage);color:#fff;border-color:var(--
 .verse{background:var(--stage);color:#fff;border-radius:16px;padding:clamp(20px,3vw,36px);margin-top:44px}.verse h2{color:#ffe56b}
 .verse p{font-size:clamp(18px,2.2vw,22px);line-height:1.7;margin:8px 0 0;font-weight:700}.verse small{display:block;margin-top:12px;color:#d9ccff;font-size:15px}
 .src{font-size:15px;color:var(--mut)}.src a{color:var(--hook)}
-@media(max-width:900px){.big td.st,.big td.md,.big td.out,.big td.rl{width:auto}}
+@media(max-width:900px){.big td.st,.big td.md,.big td.out,.big td.rl,.big td.dn{width:auto}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}
  .big tr,.sm tr{border-bottom:1px solid var(--line);padding-inline:10px}.big td.st{padding:10px;border-radius:8px}.big td.md{padding:6px 10px;border-radius:6px}.big td.out{text-align:start}.show .ofc{display:flow-root}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
@@ -489,8 +490,8 @@ const mk=s=>esc(s).replace(/【(.+?)】/g,'<b class="y">$1</b>').replace(/〔(.+
 const cn=['一','二','三','四','五','六','七','八','九','十'],ci='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
 const ST=D.mode==='structure';
 // column spec: [header, field, cell class, highlight?]
-const COLS=ST?[['模块','module','md'],['作用','role','rl'],['要点','tips','',1],['反例','pitfalls','pf',1],['记忆钩子：'+(D.scenario||''),'hook','',1]]
-             :[['工作模块','module','md'],['核心工作','work','',1],['记忆钩子：'+(D.scenario||''),'hook','',1],['关键产出','output','out']];
+const COLS=ST?[['模块','module','md'],['功能','role','rl'],['要点','tips','',1],['反例','pitfalls','pf',1],['记忆钩子：'+(D.scenario||''),'hook','',1]]
+             :[['工作模块','module','md'],['核心工作','work','',1],['记忆钩子：'+(D.scenario||''),'hook','',1],['关键产出','output','out'],['完成标准','done','dn']];
 const G=ST?'分层':'阶段';
 const num=(k)=>ST?(ci[k-1]||k+'.'):k+'.';
 const glabel=(g,gi)=>ST?`<span class="t">${esc(g.name)}</span>`:`<span class="n">【阶段${cn[gi]||gi+1}】</span><span class="t">${esc(g.name)}</span>`;

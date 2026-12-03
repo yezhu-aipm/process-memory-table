@@ -47,7 +47,7 @@
       "id": 6,
       "query": "参考 Anthropic 和 OpenAI 的官方教程，帮我整理 System Prompt 的构成模块，做成大表格，加记忆钩子。",
       "expected_behavior": [
-        "Chooses structure mode: master table columns 分层 / 模块 / 作用 / 要点 / 反例 / 记忆钩子",
+        "Chooses structure mode: master table columns 分层 / 模块 / 功能 / 要点 / 反例 / 记忆钩子",
         "8–14 non-overlapping components grouped into 3–5 layers, numbered ①②③",
         "Hooks are items of one scenario's kit (e.g. 新员工入职资料包), not actions from different scenarios",
         "Adds a short 撰写流程 companion table that references component numbers instead of repeating them",

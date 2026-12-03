@@ -26,9 +26,9 @@ def main(path):
     has_official = any(m.get("official") for g in d["stages"] for m in g["modules"])
     hook = f"记忆钩子：{d.get('scenario', '')}"
     if structure:
-        cols = [("模块", "module"), ("作用", "role"), ("要点", "tips"), ("反例", "pitfalls"), (hook, "hook")]
+        cols = [("模块", "module"), ("功能", "role"), ("要点", "tips"), ("反例", "pitfalls"), (hook, "hook")]
     else:
-        cols = [("工作模块", "module"), ("核心工作", "work"), (hook, "hook"), ("关键产出", "output")]
+        cols = [("工作模块", "module"), ("核心工作", "work"), (hook, "hook"), ("关键产出", "output"), ("完成标准", "done")]
     if has_official:
         cols.append(("官方依据", "official"))
     head = ["分层" if structure else "阶段"] + [c[0] for c in cols]

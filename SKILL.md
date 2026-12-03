@@ -32,7 +32,7 @@ Progress:
 
 | Mode | The user wants to know | Signals | Master table | Cross-view companion |
 |---|---|---|---|---|
-| **process** | how to do it, in what order | 流程、步骤、怎么搭、从零到一、落地、迭代 | 阶段 × 工作模块 | 构成要素表（零件清单）, when the process builds a system |
+| **process** | how to do it, in what order | 流程、步骤、怎么搭、从零到一、落地、迭代 | 阶段 × 工作模块 | 构成要素表（零件清单）, when the process builds a system; 执行流程表, when the built system is then run repeatedly |
 | **structure** | what it is made of | 结构、构成、组成、模块、要素、架构、骨架、模板 | 分层 × 模块 | 撰写 / 组装流程表（组装说明）, when order matters |
 
 - An artefact you write or assemble (System Prompt, PRD, Skill, Agent architecture) → structure.
@@ -53,7 +53,8 @@ Search and read the primary sources; never write from memory. For AI topics, sta
 ### 3. Write the main cells
 
 - **Process — 核心工作:** 1–2 sentences, what → how. From module 2 on, open with the previous module's output where it fits (`把上一步的「成功标准」拆成……`).
-- **Structure — 作用 / 要点 / 反例:** 作用 = what problem the component solves (short phrase); 要点 = how to write it well; 反例 = 1–2 concrete bad ways to write it, quoting the bad line where possible.
+- **Process — 完成标准:** one checkable sentence saying when the module is done (e.g. `每条数据都有标准答案；两位专家独立判卷结论一致`). Not a restatement of 关键产出.
+- **Structure — 功能 / 要点 / 反例:** 功能 = what problem the component solves (short phrase); 要点 = how to write it well; 反例 = 1–2 concrete bad ways to write it, quoting the bad line where possible.
 - Mark 1–2 key phrases per cell with `【】` (rendered yellow).
 
 ### 4. One scenario, isomorphic hooks
@@ -68,14 +69,14 @@ Format: `〔场景动作或物件〕：一句解释` (`〔〕` rendered cyan). B
 
 | Mode | Columns (fixed order) |
 |---|---|
-| process | 阶段 ｜ 工作模块 ｜ 核心工作 ｜ 记忆钩子：<场景> ｜ 关键产出 |
-| structure | 分层 ｜ 模块 ｜ 作用 ｜ 要点 ｜ 反例 ｜ 记忆钩子：<场景> |
+| process | 阶段 ｜ 工作模块 ｜ 核心工作 ｜ 记忆钩子：<场景> ｜ 关键产出 ｜ 完成标准 |
+| structure | 分层 ｜ 模块 ｜ 功能 ｜ 要点 ｜ 反例 ｜ 记忆钩子：<场景> |
 
 Optional last column for both: 官方依据 (one cited reminder per row). Full spec: [references/table-spec.md](references/table-spec.md).
 
 ### 6. Companion tables
 
-1. **Cross-view table** (see step 0). Keep it short and reference the master table's module numbers so the two never repeat each other. Skip it if the other view adds nothing (e.g. a structure with no meaningful build order).
+1. **Cross-view tables** (see step 0). In process mode, separate the one-time **搭建流程** (master table) from the repeated **执行流程** (what happens on every run): give the latter its own table — 步骤 ｜ 做什么 ｜ 用到的主表模块 ｜ 记忆钩子 — placed right after the master table. Keep it short and reference the master table's module numbers so the two never repeat each other. Skip it if the other view adds nothing (e.g. a structure with no meaningful build order).
 2. **Reusable template** — when the topic yields an artefact (a prompt, a doc), give a copyable skeleton as a `code` extra, commented with module numbers.
 3. **Confusable concepts (always)** — 2–4 pairs the learner mixes up: 概念 ｜ 区别 / 回答的问题 ｜ 具体例子 ｜ 记忆钩子.
 4. Optional: method comparison, vendor comparison, core principles (5–8 rows).
@@ -89,7 +90,8 @@ Optional last column for both: 官方依据 (one cited reminder per row). Full s
 - [ ] Every module traces to an official source; nothing invented
 - [ ] Exactly one scenario; each hook mirrors its row
 - [ ] Process: most core-work cells chain to the previous output. Structure: no component overlaps another
-- [ ] Cross-view table references module numbers instead of repeating content
+- [ ] Cross-view tables reference module numbers instead of repeating content
+- [ ] Process: every row has a checkable 完成标准; one-time build and repeated execution are not mixed in the master table
 - [ ] Confusable-concepts table present; glossary has no duplicates of other tables
 - [ ] Every link is a page that was actually opened
 
