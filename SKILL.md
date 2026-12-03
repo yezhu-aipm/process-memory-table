@@ -77,7 +77,7 @@ Optional last column for both: 官方依据 (one cited reminder per row). Full s
 ### 6. Companion tables
 
 1. **Cross-view tables** (see step 0). In process mode, separate the one-time **搭建流程** (master table) from the repeated **执行流程** (what happens on every run): give the latter its own table, placed right after the master table. Keep it light enough to start from: **at most 5 steps and 3 columns** (步骤 ｜ 做什么 ｜ 记忆钩子), ideally summarised as a few one-character verbs (e.g. 跑、判、比、定). Fold fine-grained steps into these instead of listing them. Keep it short and reference the master table's module numbers so the two never repeat each other. Skip it if the other view adds nothing (e.g. a structure with no meaningful build order).
-2. **Module expansion** — when one master-table row needs a long list (e.g. every evaluation dimension with its metrics and thresholds), expand it in its own companion table and point to it from that row (`完整维度见下方「评测维度库」`).
+2. **Module expansion** — when one master-table row needs a long list (e.g. every evaluation dimension with its metrics and thresholds), expand it in its own companion table and point to it from that row (`先按下方「评测的四个层面」分层`). Keep every companion table scannable: **at most about 5 rows and 5 columns, one short phrase per cell**; detail beyond that belongs in the master table's later modules, not in the companion.
 3. **Reusable template** — when the topic yields an artefact (a prompt, a doc), give a copyable skeleton as a `code` extra, commented with module numbers.
 4. **Confusable concepts (always)** — 2–4 pairs the learner mixes up: 概念 ｜ 区别 / 回答的问题 ｜ 具体例子 ｜ 记忆钩子.
 5. Optional: method comparison, vendor comparison, core principles (5–8 rows).
