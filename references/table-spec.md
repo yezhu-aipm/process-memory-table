@@ -28,7 +28,7 @@ Two modes share one template. Process mode below first, then structure mode.
 
 ## Parent grouping column
 
-Add a leftmost column (default name 生命周期) when first-level groups are too many to scan and fall naturally into 2–4 bigger groups. No fixed threshold; judge from the content. Rendered as a darker purple merged cell with the group name in yellow and a one-line note.
+Add a leftmost column (default name 生命周期) when first-level groups are too many to scan and fall naturally into 2–4 bigger groups. No fixed threshold; judge from the content. Keep the cell to the group name only (e.g. 从零搭建), no extra note. With this column present the colours shift one level left: parent group = purple, stage / layer = teal and brown alternating, module = plain dark cell with bold text.
 
 ## Cross-view companion
 

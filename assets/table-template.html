@@ -47,7 +47,9 @@ button[aria-pressed=true]{background:var(--stage);color:#fff;border-color:var(--
 .big th{background:var(--stage);color:#fff;font-size:15px;padding:14px 10px;border:1px solid #2a1a55}.big th.h{background:#1f7f97}
 .big td{border:1px solid var(--line);border-bottom-style:dashed;padding:12px 14px;vertical-align:middle}
 .big td.st{background:var(--stage);color:#fff;text-align:center;font-weight:700;border-color:#2a1a55;border-bottom-style:solid;width:200px}
-.big td.ph{background:#2e1670;color:#fff;text-align:center;font-weight:700;border-color:#1c0d48;border-bottom-style:solid;width:110px}.ph .t{display:block;color:#ffe56b}.ph .s{display:block;font-size:15px;color:#c9b8ff;font-weight:400;margin-top:4px}
+.big td.ph{background:var(--stage);color:#fff;text-align:center;font-weight:700;border-color:#2a1a55;border-bottom-style:solid;width:110px}.ph .t{display:block;color:#fff}
+.big.phased tr.g0 td.st{background:var(--teal)}.big.phased tr.g1 td.st{background:var(--brown)}.big.phased td.st{border-color:rgba(0,0,0,.35)}
+.big.phased tr.g0 td.md,.big.phased tr.g1 td.md{background:var(--cell);color:var(--ink);border-color:var(--line)}.ph .s{display:block;font-size:15px;color:#c9b8ff;font-weight:400;margin-top:4px}
 .st .n{font-size:15px;opacity:.9}.st .t{display:block;font-size:15px;color:#ffe56b;margin:4px 0;line-height:1.4}.st .s{font-size:15px;color:#8ff0ff}
 .big td.md{color:#fff;font-weight:700;font-size:15px;width:200px;border-color:rgba(0,0,0,.35)}
 .big tr.g0 td.md{background:var(--teal)}.big tr.g1 td.md{background:var(--brown)}
@@ -498,7 +500,7 @@ const G=ST?'分层':'阶段';
 const num=(k)=>ST?(ci[k-1]||k+'.'):k+'.';
 const glabel=(g,gi)=>ST?`<span class="t">${esc(g.name)}</span>`:`<span class="n">【阶段${cn[gi]||gi+1}】</span><span class="t">${esc(g.name)}</span>`;
 document.title=D.title;$('ti').textContent=D.title;$('sub').innerHTML=mk(D.subtitle);
-const PH=D.stages.some(g=>g.phase),PL=D.phaseLabel||'生命周期';
+const PH=D.stages.some(g=>g.phase),PL=D.phaseLabel||'生命周期';if(PH)$('big').classList.add('phased');
 $('hr').innerHTML=(PH?`<th>${esc(PL)}</th>`:'')+`<th>${G}</th>`+COLS.map(c=>`<th${c[1]==='hook'?' class="h"':''}>${esc(c[0])}</th>`).join('')+'<th class="ofc">官方依据</th>';
 const pspan={};if(PH){let cur=null;D.stages.forEach((g,gi)=>{if(g.phase!==(cur&&cur.name)){cur={name:g.phase,start:gi,n:0,note:g.phaseNote||''};pspan[gi]=cur}if(g.phaseNote)cur.note=g.phaseNote;cur.n+=g.modules.length})}
 const phcell=(gi,ri)=>{const p=pspan[gi];return PH&&ri===0&&p?`<td class="ph" rowspan="${p.n}"><span class="t">${esc(p.name)}</span>${p.note?`<span class="s">${esc(p.note)}</span>`:''}</td>`:''};
