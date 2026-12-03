@@ -11,7 +11,7 @@ Two modes share one template. Process mode below first, then structure mode.
 | 3 | 核心工作 | what → how; chains to the previous output; 1–2 `【】` highlights | 40–90 字 |
 | 4 | 记忆钩子：<场景> | `〔场景动作〕：解释`; same scenario in every row | 15–40 字 |
 | 5 | 关键产出 | noun phrases, `、` separated | ≤ 20 字 |
-| 6 | 完成标准 | one plain-language check: when is this module done | ≤ 20 字 |
+| 6 | 完成标准 | one precise, checkable condition; common professional terms OK, no obscure jargon | 20–35 字 |
 | 7 | 官方依据 (optional) | `来源：一句提醒` | ≤ 50 字 |
 
 ## Columns — structure mode
