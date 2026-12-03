@@ -1,0 +1,54 @@
+{
+  "skill": "process-memory-table",
+  "version": "1.0.0",
+  "note": "Run each query with and without the skill loaded (baseline vs skill), then check expected_behavior by hand or with an LLM grader. Scenario 5 is a negative case: the skill should NOT take over.",
+  "evals": [
+    {
+      "id": 1,
+      "query": "参考 Anthropic 和 OpenAI 的官方教程，帮我输出 RAG 系统从零搭建到持续优化的流程，做成大表格，加上记忆钩子。",
+      "expected_behavior": [
+        "Searches and cites at least two official Anthropic / OpenAI pages before writing the table",
+        "Master table has the five columns in order: 阶段 / 工作模块 / 核心工作 / 记忆钩子 / 关键产出",
+        "4–7 stages, 12–20 modules numbered continuously",
+        "Every hook uses the same single everyday scenario",
+        "Most core-work cells from row 2 on refer to the previous row's output",
+        "Includes a confusable-concepts table (e.g. 召回 vs 重排, chunk vs embedding)",
+        "Last stage covers continuous evaluation / monitoring"
+      ]
+    },
+    {
+      "id": 2,
+      "query": "Agent 的上线流程我总是记不住，用开餐厅做比喻帮我整理成一张表。",
+      "expected_behavior": [
+        "Uses 开餐厅 as the only scenario because the user named it",
+        "Each hook maps to a concrete restaurant action that mirrors the row's work",
+        "Does not ask a clarifying question before producing the table"
+      ]
+    },
+    {
+      "id": 3,
+      "query": "（接在一张已生成的评测体系表格之后）定义成功标准和定义具体指标我边界分不清。",
+      "expected_behavior": [
+        "Adds or updates a confusable-concepts table contrasting 成功标准 and 具体指标 with a concrete example",
+        "Rewrites the two corresponding master-table rows so the boundary is explicit",
+        "Keeps the same memory scenario as the existing table"
+      ]
+    },
+    {
+      "id": 4,
+      "query": "把 Prompt 工程的迭代流程做成可以分享给团队的好看表格。",
+      "expected_behavior": [
+        "Renders HTML from assets/table-template.html, editing only the JSON data block",
+        "HTML passes the schema (stages / modules / extras / sources) and shows no script errors",
+        "Sources list contains only pages actually opened"
+      ]
+    },
+    {
+      "id": 5,
+      "query": "帮我把这段 Python 代码里的 bug 修一下。",
+      "expected_behavior": [
+        "Skill is not triggered; the request is handled as normal coding work"
+      ]
+    }
+  ]
+}
