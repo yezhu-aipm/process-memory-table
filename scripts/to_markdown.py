@@ -56,7 +56,14 @@ def main(path):
         out += ["", f"## {x['title']}", ""]
         if x.get("lead"):
             out += [md(x["lead"]), ""]
-        if x.get("code"):
+        if x.get("groups"):
+            out += ["| " + " | ".join(x["headers"]) + " |", "|" + "---|" * len(x["headers"])]
+            for g in x["groups"]:
+                for ri, r in enumerate(g["rows"]):
+                    head = g["head"] if ri == 0 else [""] * len(g["head"])
+                    tail = g.get("tail", []) if ri == 0 else [""] * len(g.get("tail", []))
+                    out.append("| " + " | ".join(md(c) for c in head + r + tail) + " |")
+        elif x.get("code"):
             out += ["```xml", x["code"], "```"]
         else:
             out += ["| " + " | ".join(x["headers"]) + " |", "|" + "---|" * len(x["headers"])]

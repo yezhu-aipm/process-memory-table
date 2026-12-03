@@ -14,7 +14,8 @@
                   structure 模式：{"module": "", "role": "功能", "tips": "要点，用【】高亮", "pitfalls": "反例", "hook": "〔场景物件〕：解释", "official": "可选"}
                 ]}],
     "extras": [{"title": "", "lead": "", "headers": ["", ""], "rows": [["", ""]], "foot": "可选"},
-               {"title": "", "lead": "", "code": "可复制的模板或代码，渲染为带复制按钮的代码块"}],
+               {"title": "", "lead": "", "code": "可复制的模板或代码，渲染为带复制按钮的代码块"},
+               {"title": "", "headers": [...], "groups": [{"head": ["合并的左侧格", ...], "rows": [["每行的格", ...]], "tail": ["可选：合并的右侧格"], "color": "可选：第二列底色"}]}],
     "mnemonic": {"lines": [""], "note": ""}
   }
   Highlight syntax: 【…】 = yellow key action, 〔…〕 = cyan scenario hook.
@@ -62,6 +63,11 @@ button[aria-pressed=true]{background:var(--stage);color:#fff;border-color:var(--
 .sm th{background:var(--chip);text-align:start;padding:10px 12px;border:1px solid var(--line);font-size:15px}
 .sm td{padding:10px 12px;border:1px solid var(--line);vertical-align:top;white-space:pre-line}.sm td:first-child{font-weight:700}
 .sec{margin-top:44px}
+.gt td.ga{background:var(--stage);color:#fff;font-weight:700;text-align:center;vertical-align:middle;border-color:#2a1a55}
+.gt td.gb{color:#fff;font-weight:700;text-align:center;vertical-align:middle;border-color:rgba(0,0,0,.35)}
+.gt tr.gl td{border-bottom:2px solid var(--line)}
+.gt td.gq,.gt td.gt2{vertical-align:middle}
+.gt td:first-child{font-weight:inherit}.gt td.ga,.gt td.gb,.gt td.go{font-weight:700}
 .code{position:relative}.code pre{overflow-x:auto;background:#121219;color:#e8e6f2;border-radius:14px;padding:20px;margin:0;font:13.5px/1.65 ui-monospace,"JetBrains Mono",Menlo,monospace;white-space:pre-wrap;word-break:break-word}.code button{position:absolute;top:10px;right:10px;background:var(--stage);color:#fff;border:0}
 .verse{background:var(--stage);color:#fff;border-radius:16px;padding:clamp(20px,3vw,36px);margin-top:44px}.verse h2{color:#ffe56b}
 .verse p{font-size:clamp(18px,2.2vw,22px);line-height:1.7;margin:8px 0 0;font-weight:700}.verse small{display:block;margin-top:12px;color:#d9ccff;font-size:15px}
@@ -506,7 +512,10 @@ const pspan={};if(PH){let cur=null;D.stages.forEach((g,gi)=>{if(g.phase!==(cur&&
 const phcell=(gi,ri)=>{const p=pspan[gi];return PH&&ri===0&&p?`<td class="ph" rowspan="${p.n}"><span class="t">${esc(p.name)}</span>${p.note?`<span class="s">${esc(p.note)}</span>`:''}</td>`:''};
 let k=0;
 $('bb').innerHTML=D.stages.map((g,gi)=>g.modules.map((r,ri)=>{k++;return `<tr class="g${gi%2}${ri===g.modules.length-1?' last':''}">${phcell(gi,ri)}${ri===0?`<td class="st" rowspan="${g.modules.length}">${glabel(g,gi)}<span class="s">（${esc(g.note)}）</span></td>`:''}${COLS.map(c=>`<td class="${c[2]}">${c[1]==='module'?num(k)+' '+esc(r.module):c[3]?mk(r[c[1]]):esc(r[c[1]])}</td>`).join('')}<td class="of ofc">${esc(r.official)}</td></tr>`}).join('')).join('');
-$('ex').innerHTML=(D.extras||[]).map(x=>`<div class="sec"><h2>${esc(x.title)}</h2>${x.lead?`<p class="lead">${mk(x.lead)}</p>`:''}${x.code?`<div class="code"><button type="button" data-code>复制</button><pre>${esc(x.code)}</pre></div>`:`<div class="scroll"><table class="sm stack"><thead><tr>${x.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td>${mk(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}${x.foot?`<p class="note">${mk(x.foot)}</p>`:''}</div>`).join('');
+const GC=['var(--brown)','var(--teal)','#1f3f7a','#b0407e','#4a4a5a','#5a6b2a'];
+const gtable=x=>{const H=x.headers,nh=x.groups[0].head.length,nt=(x.groups[0].tail||[]).length;
+ return `<div class="scroll"><table class="sm stack gt"><thead><tr>${H.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.groups.map((g,gi)=>g.rows.map((r,ri)=>`<tr${ri===g.rows.length-1?' class="gl"':''}>${ri===0?g.head.map((c,ci)=>`<td rowspan="${g.rows.length}" data-l="${esc(H[ci])}" class="${ci===0?'ga':ci===1?'gb':'gq'}"${ci===1?` style="background:${g.color||GC[gi%GC.length]}"`:''}>${mk(c)}</td>`).join(''):''}${r.map((c,ci)=>`<td data-l="${esc(H[nh+ci])}"${ci===0?' class="go"':''}>${mk(c)}</td>`).join('')}${ri===0?(g.tail||[]).map((c,ci)=>`<td rowspan="${g.rows.length}" class="gt2" data-l="${esc(H[H.length-nt+ci])}">${mk(c)}</td>`).join(''):''}</tr>`).join('')).join('')}</tbody></table></div>`};
+$('ex').innerHTML=(D.extras||[]).map(x=>`<div class="sec"><h2>${esc(x.title)}</h2>${x.lead?`<p class="lead">${mk(x.lead)}</p>`:''}${x.groups?gtable(x):x.code?`<div class="code"><button type="button" data-code>复制</button><pre>${esc(x.code)}</pre></div>`:`<div class="scroll"><table class="sm stack"><thead><tr>${x.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td>${mk(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}${x.foot?`<p class="note">${mk(x.foot)}</p>`:''}</div>`).join('');
 document.querySelectorAll('[data-code]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='已复制'}catch(e){b.textContent='请手动复制'}setTimeout(()=>b.textContent='复制',1800)}));
 if(D.mnemonic){$('vl').innerHTML=D.mnemonic.lines.map(esc).join('<br>');$('vn').textContent=D.mnemonic.note||''}else $('vs').remove();
 $('src').innerHTML=(D.sources||[]).map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a>${s.note?`（${esc(s.note)}）`:''}</li>`).join('');
