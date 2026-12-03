@@ -31,9 +31,11 @@ def main(path):
         cols = [("工作模块", "module"), ("核心工作", "work"), (hook, "hook"), ("关键产出", "output"), ("完成标准", "done")]
     if has_official:
         cols.append(("官方依据", "official"))
-    head = ["分层" if structure else "阶段"] + [c[0] for c in cols]
+    phased = any(g.get("phase") for g in d["stages"])
+    head = ([d.get("phaseLabel", "生命周期")] if phased else []) + ["分层" if structure else "阶段"] + [c[0] for c in cols]
     out += ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     n = 0
+    last_phase = None
     for gi, g in enumerate(d["stages"]):
         label = CN[gi] if gi < len(CN) else str(gi + 1)
         for ri, m in enumerate(g["modules"]):
@@ -43,7 +45,12 @@ def main(path):
                 stage = f"**{md(g['name'])}**（{md(g['note'])}）" if structure else f"**阶段{label}：{md(g['name'])}**（{md(g['note'])}）"
             else:
                 stage = ""
-            row = [stage] + [f"{num} {md(m['module'])}" if key == "module" else md(m.get(key)) for _, key in cols]
+            lead = []
+            if phased:
+                lead = [f"**{md(g.get('phase'))}**" if ri == 0 and g.get("phase") != last_phase else ""]
+                if ri == 0:
+                    last_phase = g.get("phase")
+            row = lead + [stage] + [f"{num} {md(m['module'])}" if key == "module" else md(m.get(key)) for _, key in cols]
             out.append("| " + " | ".join(row) + " |")
     for x in d.get("extras", []):
         out += ["", f"## {x['title']}", ""]

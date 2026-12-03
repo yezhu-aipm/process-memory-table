@@ -49,6 +49,7 @@ Search and read the primary sources; never write from memory. For AI topics, sta
 - **Process:** 4–7 stages in time order, 2–4 modules each, 12–20 in total; the last stage loops back (iteration, monitoring).
 - **Structure:** 3–5 layers grouped by function (e.g. 身份层 / 行为层 / 输出层 / 防护层), 8–14 components in total.
 - Either way: each module owns one thing; no two modules own the same decision.
+- **Grouping judgement:** when the first-level groups (stages, layers, or the first column of any table) become too many to take in at a glance **and** they fall naturally into a few bigger phases, add a parent grouping column on the left (2–4 groups), e.g. 生命周期：从零搭建 / 首次评测 / 持续运行 over six stages. There is no fixed number: decide from the content, and skip it when no natural grouping exists. In the JSON set `phase` (optional `phaseNote`) on each stage and `phaseLabel` for the column name.
 
 ### 3. Write the main cells
 

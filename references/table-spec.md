@@ -26,6 +26,10 @@ Two modes share one template. Process mode below first, then structure mode.
 | 6 | 记忆钩子：<场景> | `〔场景物件〕：解释` | 15–40 字 |
 | 7 | 官方依据 (optional) | `来源：一句提醒` | ≤ 60 字 |
 
+## Parent grouping column
+
+Add a leftmost column (default name 生命周期) when first-level groups are too many to scan and fall naturally into 2–4 bigger groups. No fixed threshold; judge from the content. Rendered as a darker purple merged cell with the group name in yellow and a one-line note.
+
 ## Cross-view companion
 
 | Main mode | Companion | Columns |
