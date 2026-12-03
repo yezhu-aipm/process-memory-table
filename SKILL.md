@@ -53,7 +53,7 @@ Search and read the primary sources; never write from memory. For AI topics, sta
 ### 3. Write the main cells
 
 - **Process — 核心工作:** 1–2 sentences, what → how. From module 2 on, open with the previous module's output where it fits (`把上一步的「成功标准」拆成……`).
-- **Process — 完成标准:** one checkable sentence saying when the module is done (e.g. `每条数据都有标准答案；两位专家独立判卷结论一致`). Not a restatement of 关键产出.
+- **Process — 完成标准:** one short, plain-language check (≤ 20 字) saying when the module is done, e.g. `每题都有答案，两个人判出来一样`. Everyday words, no jargon; not a restatement of 关键产出.
 - **Structure — 功能 / 要点 / 反例:** 功能 = what problem the component solves (short phrase); 要点 = how to write it well; 反例 = 1–2 concrete bad ways to write it, quoting the bad line where possible.
 - Mark 1–2 key phrases per cell with `【】` (rendered yellow).
 
