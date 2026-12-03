@@ -70,7 +70,7 @@ Anything that does not fit a cell goes into small tables after the master table:
 - **Confusable concepts (always)** — the 2–4 concepts a learner mixes up, columns: 概念 ｜ 回答的问题 ｜ 具体例子 ｜ 场景比喻.
 - Method comparison — when one step has several approaches.
 - Core principles — 5–8 rows.
-- Term glossary — English term ｜ 含义 ｜ same-scenario analogy.
+- Term glossary — columns 术语 ｜ 定义 ｜ 记忆钩子. 术语 = `中文（English）`; 定义 = one sentence on what it is and what it is for; 记忆钩子 = `〔场景动作〕：解释` in the same scenario as the master table.
 - Mnemonic — 3–4 lines covering every stage.
 - Sources — only pages actually read.
 
