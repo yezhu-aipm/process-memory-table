@@ -1,13 +1,15 @@
 ---
 name: process-memory-table
-description: Researches official documentation (Anthropic, OpenAI and other primary sources) for a process, methodology or writing framework, then turns it into one structured "stage × module" master table with a single-scenario memory hook column, key outputs, and companion tables for confusable concepts, methods, principles and terms. Use when the user asks to learn, summarize, memorize or present a "搭建流程 / 从零到一流程 / 工作流程 / 方法论 / 撰写架构 / 框架 / 体系", wants it 结构化、可复用、做成大表格, or asks for 记忆钩子 / 生活化比喻 / 口诀.
+description: Researches official documentation (Anthropic, OpenAI and other primary sources) and turns a topic into one master table with a single-scenario memory hook column plus companion tables. Two modes - process (stage × step, e.g. how to build an eval system) and structure (layer × component, e.g. what a System Prompt, PRD or Agent is made of). Use when the user asks to learn, summarize, memorize or present a 搭建流程 / 从零到一 / 工作流程 / 方法论, or the 结构 / 构成模块 / 组成要素 / 架构 / 框架 / 体系 of something, wants it 结构化、可复用、做成大表格, or asks for 记忆钩子 / 生活化比喻 / 口诀.
 ---
 
 # Process Memory Table
 
-Turn "how do I build X from zero and keep it running" into one table the user can read top to bottom and remember through a single everyday scenario.
+Turn a topic into one table the user can read top to bottom and remember through a single everyday scenario, backed by official sources.
 
-The finished example in [references/example-ai-eval.md](references/example-ai-eval.md) is the quality bar. Read it before writing a new table.
+Quality bars — read the one matching the chosen mode before writing:
+- Process mode: [references/example-ai-eval.md](references/example-ai-eval.md)
+- Structure mode: [references/example-system-prompt.md](references/example-system-prompt.md)
 
 ## Workflow
 
@@ -15,91 +17,99 @@ Copy this checklist and tick it off:
 
 ```
 Progress:
+- [ ] 0. Choose the mode (process / structure)
 - [ ] 1. Research official sources
-- [ ] 2. Build the stage → module skeleton
-- [ ] 3. Write chained core-work cells
+- [ ] 2. Build the skeleton
+- [ ] 3. Write the main cells
 - [ ] 4. Pick ONE scenario and write hooks
 - [ ] 5. Assemble the master table
-- [ ] 6. Add companion tables, mnemonic, sources
+- [ ] 6. Add the cross-view table + other companion tables
 - [ ] 7. Run the quality check, fix, re-check
 - [ ] 8. Render (Markdown, or HTML from the template)
 ```
 
+### 0. Choose the mode
+
+| Mode | The user wants to know | Signals | Master table | Cross-view companion |
+|---|---|---|---|---|
+| **process** | how to do it, in what order | 流程、步骤、怎么搭、从零到一、落地、迭代 | 阶段 × 工作模块 | 构成要素表（零件清单）, when the process builds a system |
+| **structure** | what it is made of | 结构、构成、组成、模块、要素、架构、骨架、模板 | 分层 × 模块 | 撰写 / 组装流程表（组装说明）, when order matters |
+
+- An artefact you write or assemble (System Prompt, PRD, Skill, Agent architecture) → structure.
+- An activity that runs over time (evaluation, RAG rollout, launch) → process.
+- Signals from both → structure is the master table, process is the companion.
+- Truly unclear and the user is present → ask one short question. Otherwise pick and state the choice in one line.
+
 ### 1. Research official sources
 
-Search and read the primary sources; do not write the table from memory. For AI topics, start with Anthropic and OpenAI (docs, engineering blog, cookbook). Cover at least two independent official sources. Note each source's title, URL, date and its key claims about the process.
-
-Source priority and search tips: [references/research-guide.md](references/research-guide.md).
-
-If no search tool is available, say so in one line and mark the output as unverified.
+Search and read the primary sources; never write from memory. For AI topics, start with Anthropic and OpenAI (docs, engineering blog, cookbook); cover at least two independent official sources. Note title, URL, date and key claims. Details: [references/research-guide.md](references/research-guide.md). No search tool → say so in one line and mark the output unverified.
 
 ### 2. Build the skeleton
 
-- 4–7 stages in time order; 2–4 modules per stage; 12–20 modules in total.
-- Each module does one thing. No two modules own the same decision (e.g. thresholds in one module, veto rules in another).
-- The last stage closes the loop: iteration, monitoring, continuous operation.
-- Each stage gets a short name plus a one-line "what this stage answers", e.g. `拆解评测维度（明确考哪些能力）`.
+- **Process:** 4–7 stages in time order, 2–4 modules each, 12–20 in total; the last stage loops back (iteration, monitoring).
+- **Structure:** 3–5 layers grouped by function (e.g. 身份层 / 行为层 / 输出层 / 防护层), 8–14 components in total.
+- Either way: each module owns one thing; no two modules own the same decision.
 
-### 3. Write core work, chained
+### 3. Write the main cells
 
-Each cell: 1–2 sentences, "what to do" then "how". From module 2 on, open with the previous module's output where it fits: `把上一步的「成功标准」拆成……`, `按「用户任务清单」收集……`. Mark the 1–2 key action phrases with `【】` (rendered yellow).
+- **Process — 核心工作:** 1–2 sentences, what → how. From module 2 on, open with the previous module's output where it fits (`把上一步的「成功标准」拆成……`).
+- **Structure — 作用 / 要点 / 常见错误:** 作用 = what problem the component solves (short phrase); 要点 = how to write it well; 常见错误 = 1–2 concrete mistakes.
+- Mark 1–2 key phrases per cell with `【】` (rendered yellow).
 
 ### 4. One scenario, isomorphic hooks
 
-Pick ONE everyday scenario that has its own full process and map every module onto a concrete action inside it. Never switch metaphors mid-table; this is the user's top complaint. Format: `〔场景动作〕：一句解释` (`〔〕` rendered cyan).
+Pick ONE everyday scenario and map every module onto it. Never switch metaphors mid-table.
+- Process: each hook is an **action** in the scenario (`〔把考卷拆成多种题型〕`).
+- Structure: each hook is an **item** in the scenario's kit (`〔工牌和岗位职责书〕`).
 
-If the user names a scenario, use it. Otherwise choose using [references/memory-hook-guide.md](references/memory-hook-guide.md).
+Format: `〔场景动作或物件〕：一句解释` (`〔〕` rendered cyan). Before committing, trial-write the first, a middle and the last hook; if any feels forced, change scenario. Guide: [references/memory-hook-guide.md](references/memory-hook-guide.md).
 
 ### 5. Master table
 
-Columns, fixed order:
+| Mode | Columns (fixed order) |
+|---|---|
+| process | 阶段 ｜ 工作模块 ｜ 核心工作 ｜ 记忆钩子：<场景> ｜ 关键产出 |
+| structure | 分层 ｜ 模块 ｜ 作用 ｜ 要点 ｜ 常见错误 ｜ 记忆钩子：<场景> |
 
-| 阶段 | 工作模块 | 核心工作 | 记忆钩子：<场景名> | 关键产出 |
-
-- Stage cell merged across its modules: `【阶段X】名称（一句话说明）`.
-- Modules numbered 1…N across the whole table.
-- 关键产出 = noun phrases (documents, lists, reports), never sentences.
-- Optional 6th column `官方要点`: one cited reminder per row, naming the source.
-
-Full spec and styling: [references/table-spec.md](references/table-spec.md).
+Optional last column for both: 官方依据 (one cited reminder per row). Full spec: [references/table-spec.md](references/table-spec.md).
 
 ### 6. Companion tables
 
-Anything that does not fit a cell goes into small tables after the master table:
-
-- **Confusable concepts (always)** — the 2–4 concepts a learner mixes up, columns: 概念 ｜ 回答的问题 ｜ 具体例子 ｜ 场景比喻.
-- Method comparison — when one step has several approaches.
-- Core principles — 5–8 rows.
-- Term glossary — columns 术语 ｜ 定义 ｜ 记忆钩子. 术语 = `中文（English）`; 定义 = one sentence on what it is and what it is for; 记忆钩子 = `〔场景动作〕：解释` in the same scenario as the master table.
-- Mnemonic — 3–4 lines covering every stage.
-- Reusable template — when the topic produces an artefact (a prompt, a doc, a config), give a copyable skeleton as a `code` extra.
-- Sources — only pages actually read.
+1. **Cross-view table** (see step 0). Keep it short and reference the master table's module numbers so the two never repeat each other. Skip it if the other view adds nothing (e.g. a structure with no meaningful build order).
+2. **Reusable template** — when the topic yields an artefact (a prompt, a doc), give a copyable skeleton as a `code` extra, commented with module numbers.
+3. **Confusable concepts (always)** — 2–4 pairs the learner mixes up: 概念 ｜ 区别 / 回答的问题 ｜ 具体例子 ｜ 记忆钩子.
+4. Optional: method comparison, vendor comparison, core principles (5–8 rows).
+5. **Term glossary** — 术语 ｜ 定义 ｜ 记忆钩子. 术语 = `中文（English）`; 定义 = what it is + what it is for, one sentence; hooks in the same scenario. Skip terms already explained in another companion table.
+6. Mnemonic — 3–4 lines covering every stage or layer.
+7. Sources — only pages actually read.
 
 ### 7. Quality check (feedback loop)
 
-Check the draft against every item; fix and re-check until all pass:
-
+- [ ] Mode matches what the user wants to know (order vs composition)
 - [ ] Every module traces to an official source; nothing invented
-- [ ] Exactly one scenario; each hook mirrors its row's real work
-- [ ] Most core-work cells from row 2 on reference the previous output
-- [ ] No overlapping modules; the last stage loops back
-- [ ] Confusable-concepts table present
+- [ ] Exactly one scenario; each hook mirrors its row
+- [ ] Process: most core-work cells chain to the previous output. Structure: no component overlaps another
+- [ ] Cross-view table references module numbers instead of repeating content
+- [ ] Confusable-concepts table present; glossary has no duplicates of other tables
 - [ ] Every link is a page that was actually opened
+
+Fix and re-check until all pass.
 
 ### 8. Render
 
-- Default: Markdown (master table first, then companion tables).
-- When the user wants it visual, shareable or printable: copy [assets/table-template.html](assets/table-template.html), replace only the JSON inside `<script type="application/json" id="data">`, keep everything else. Schema is documented at the top of that file; [assets/example-ai-eval.json](assets/example-ai-eval.json) is a filled example.
-- With the JSON in hand, run `python scripts/to_markdown.py data.json` to get the identical Markdown version instead of retyping it.
+- Default: Markdown.
+- Visual / shareable / printable: copy [assets/table-template.html](assets/table-template.html) and replace only the JSON in `<script type="application/json" id="data">` (set `"mode"`). Schema at the top of the file; filled examples: [assets/example-ai-eval.json](assets/example-ai-eval.json) (process), [assets/example-system-prompt.json](assets/example-system-prompt.json) (structure).
+- `python scripts/to_markdown.py data.json` turns the same JSON into Markdown.
 
 ## Follow-up requests
 
 | User says | Do |
 |---|---|
-| 精简一点 | Keep stages, modules and columns; shorten cell text |
-| 分不清 A 和 B | Add A vs B to the confusable table and rewrite both rows so the boundary is explicit |
-| 钩子乱 / 换个场景 | Re-pick one scenario and rewrite every hook in it |
-| 加官方依据 | Add the 官方要点 column |
+| 精简一点 | Keep rows and columns; shorten cell text |
+| 分不清 A 和 B | Add A vs B to the confusable table and rewrite both rows |
+| 钩子乱 / 换个场景 | Re-pick one scenario; rewrite every hook |
+| 我要的是结构 / 流程 | Switch mode; the old main table becomes the cross-view companion |
+| 加官方依据 | Add the 官方依据 column |
 
 ## Standalone prompt
 

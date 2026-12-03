@@ -24,7 +24,7 @@ These are starting points: search for the current version, since URLs and produc
 1. One short query per source: `<topic> site:anthropic.com`, `<topic> best practices OpenAI`.
 2. Open the official page and read it, not only the snippet.
 3. Extract: the steps or stages the source names, its definitions, its warnings and anti-patterns.
-4. Merge sources into one skeleton. Where they disagree, keep both views in the 官方要点 column.
+4. Merge sources into one skeleton. Where they disagree, keep both views in the 官方依据 column.
 
 ## Notes to keep per source
 

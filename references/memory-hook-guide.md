@@ -4,6 +4,15 @@
 
 One table, one scenario. Each hook is the same step, translated into that scenario.
 
+## Process vs structure hooks
+
+| Mode | Hook is | Good scenario has | Example |
+|---|---|---|---|
+| process | an **action** in the scenario | its own start-to-finish process | 组织一场考试 → 〔把考卷拆成多种题型〕 |
+| structure | an **item** in the scenario's kit | a recognisable set of parts | 新员工入职资料包 → 〔工牌和岗位职责书〕 |
+
+Structure-mode scenarios: 新员工入职资料包（System Prompt）、一套房子的户型图（系统架构）、一份菜谱（PRD / 文档模板）、一辆车的零部件（Agent 组成）。
+
 ## Choosing the scenario
 
 A good scenario:

@@ -1,6 +1,8 @@
 # Table spec
 
-## Columns
+Two modes share one template. Process mode below first, then structure mode.
+
+## Columns — process mode
 
 | # | Column | Content | Length |
 |---|---|---|---|
@@ -9,7 +11,28 @@
 | 3 | 核心工作 | what → how; chains to the previous output; 1–2 `【】` highlights | 40–90 字 |
 | 4 | 记忆钩子：<场景> | `〔场景动作〕：解释`; same scenario in every row | 15–40 字 |
 | 5 | 关键产出 | noun phrases, `、` separated | ≤ 20 字 |
-| 6 | 官方要点 (optional) | `来源：一句提醒` | ≤ 50 字 |
+| 6 | 官方依据 (optional) | `来源：一句提醒` | ≤ 50 字 |
+
+## Columns — structure mode
+
+| # | Column | Content | Length |
+|---|---|---|---|
+| 1 | 分层 | `名称（一句话说明）`, merged across its modules | name ≤ 8 字 |
+| 2 | 模块 | `① 名词短语`, circled numbers across the whole table | ≤ 8 字 |
+| 3 | 作用 | what problem it solves | ≤ 20 字 |
+| 4 | 要点 | how to write it well; 1–2 `【】` highlights | 30–70 字 |
+| 5 | 常见错误 | 1–2 concrete mistakes | 20–50 字 |
+| 6 | 记忆钩子：<场景> | `〔场景物件〕：解释` | 15–40 字 |
+| 7 | 官方依据 (optional) | `来源：一句提醒` | ≤ 60 字 |
+
+## Cross-view companion
+
+| Main mode | Companion | Columns |
+|---|---|---|
+| process | 构成要素表 | 构成要素 ｜ 作用 ｜ 由哪些模块产出 ｜ 记忆钩子 |
+| structure | 撰写 / 组装流程表 | 步骤 ｜ 做什么 ｜ 对应模块 |
+
+Reference module numbers; never restate the master table's cells.
 
 ## Term glossary (companion table)
 
@@ -39,4 +62,4 @@ Visual language (from the user's own reference table):
 | 关键产出 | centred, bold, yellow |
 | Row separators | dashed inside a stage, solid between stages |
 
-The template already handles light/dark, phone layout (rows stack into cards), the optional 官方要点 toggle and a "copy as Markdown" button. Only edit the JSON data block.
+The template already handles light/dark, phone layout (rows stack into cards), the optional 官方依据 toggle and a "copy as Markdown" button. Only edit the JSON data block.

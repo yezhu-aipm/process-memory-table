@@ -6,8 +6,12 @@
   {
     "title": "页面标题", "subtitle": "一句话说明，可用〔〕高亮", "scenario": "记忆场景名，如：一场考试",
     "sources": [{"title": "", "url": "", "note": "可选"}],
-    "stages": [{"name": "阶段名", "note": "一句话说明",
-                "modules": [{"module": "", "work": "核心工作，用【】高亮", "hook": "〔场景动作〕：解释", "output": "", "official": "可选"}]}],
+    "mode": "process" 或 "structure"（默认 process）,
+    "stages": [{"name": "阶段名 / 分层名", "note": "一句话说明",
+                "modules": [
+                  process 模式：{"module": "", "work": "核心工作，用【】高亮", "hook": "〔场景动作〕：解释", "output": "关键产出", "official": "可选"}
+                  structure 模式：{"module": "", "role": "作用", "tips": "要点，用【】高亮", "pitfalls": "常见错误", "hook": "〔场景物件〕：解释", "official": "可选"}
+                ]}],
     "extras": [{"title": "", "lead": "", "headers": ["", ""], "rows": [["", ""]], "foot": "可选"},
                {"title": "", "lead": "", "code": "可复制的模板或代码，渲染为带复制按钮的代码块"}],
     "mnemonic": {"lines": [""], "note": ""}
@@ -46,6 +50,7 @@ button[aria-pressed=true]{background:var(--stage);color:#fff;border-color:var(--
 .big td.md{color:#fff;font-weight:700;font-size:16px;width:200px;border-color:rgba(0,0,0,.35)}
 .big tr.g0 td.md{background:var(--teal)}.big tr.g1 td.md{background:var(--brown)}
 .big tr.last td{border-bottom-style:solid;border-bottom-width:2px}
+.big td.rl{font-weight:700;color:var(--hl);width:170px}.big td.pf{font-size:14px;color:var(--mut)}
 .big td.out{text-align:center;font-weight:700;color:var(--hl);width:190px}.big td.of{font-size:14px;color:var(--mut);width:260px}
 .big .ofc{display:none}.show .ofc{display:table-cell}
 .sm{width:100%;border-collapse:collapse;font-size:15px;background:var(--cell)}
@@ -56,20 +61,21 @@ button[aria-pressed=true]{background:var(--stage);color:#fff;border-color:var(--
 .verse{background:var(--stage);color:#fff;border-radius:16px;padding:clamp(20px,3vw,36px);margin-top:44px}.verse h2{color:#ffe56b}
 .verse p{font-size:clamp(18px,2.2vw,22px);line-height:1.7;margin:8px 0 0;font-weight:700}.verse small{display:block;margin-top:12px;color:#d9ccff;font-size:15px}
 .src{font-size:15px;color:var(--mut)}.src a{color:var(--hook)}
-@media(max-width:900px){.big td.st,.big td.md,.big td.out{width:auto}}
+@media(max-width:900px){.big td.st,.big td.md,.big td.out,.big td.rl{width:auto}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}
  .big tr,.sm tr{border-bottom:1px solid var(--line);padding-inline:10px}.big td.st{padding:10px;border-radius:8px}.big td.md{padding:6px 10px;border-radius:6px}.big td.out{text-align:start}.show .ofc{display:flow-root}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){const h=c.closest('table').rows[0].cells;let j=0,p=c;while(p=p.nextElementSibling)j+=p.colSpan;c.dataset.l=h[h.length-1-j]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
 <header class="band"><div class="wrap">
   <h1 id="ti"></h1><p id="sub"></p>
-  <div class="tools"><button id="tg" aria-pressed="false">显示「官方要点」列</button><button id="cp">复制为 Markdown 表格</button></div>
+  <div class="tools"><button id="tg" aria-pressed="false">显示「官方依据」列</button><button id="cp">复制为 Markdown 表格</button></div>
   <div class="note" id="msg" aria-live="polite">黄色＝核心动作，青色＝场景钩子。</div>
 </div></header>
 <section class="band" style="padding-top:0"><div class="wrap">
-  <div class="scroll"><table class="big stack" id="big"><thead><tr><th>阶段</th><th>工作模块</th><th>核心工作</th><th class="h" id="hh">记忆钩子</th><th>关键产出</th><th class="ofc">官方要点</th></tr></thead><tbody id="bb"></tbody></table></div>
+  <div class="scroll"><table class="big stack" id="big"><thead><tr id="hr"></tr></thead><tbody id="bb"></tbody></table></div>
   <div id="ex"></div>
   <div class="verse" id="vs"><h2>记忆口诀</h2><p id="vl"></p><small id="vn"></small></div>
   <div class="sec src"><h2 style="color:var(--ink)">参考来源</h2><ul id="src"></ul></div>
@@ -480,21 +486,29 @@ const D=JSON.parse(document.getElementById('data').textContent);
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const mk=s=>esc(s).replace(/【(.+?)】/g,'<b class="y">$1</b>').replace(/〔(.+?)〕/g,'<b class="c">$1</b>');
-const cn=['一','二','三','四','五','六','七','八','九','十'];
-document.title=D.title;$('ti').textContent=D.title;$('sub').innerHTML=mk(D.subtitle);$('hh').textContent='记忆钩子：'+(D.scenario||'');
+const cn=['一','二','三','四','五','六','七','八','九','十'],ci='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
+const ST=D.mode==='structure';
+// column spec: [header, field, cell class, highlight?]
+const COLS=ST?[['模块','module','md'],['作用','role','rl'],['要点','tips','',1],['常见错误','pitfalls','pf',1],['记忆钩子：'+(D.scenario||''),'hook','',1]]
+             :[['工作模块','module','md'],['核心工作','work','',1],['记忆钩子：'+(D.scenario||''),'hook','',1],['关键产出','output','out']];
+const G=ST?'分层':'阶段';
+const num=(k)=>ST?(ci[k-1]||k+'.'):k+'.';
+const glabel=(g,gi)=>ST?`<span class="t">${esc(g.name)}</span>`:`<span class="n">【阶段${cn[gi]||gi+1}】</span><span class="t">${esc(g.name)}</span>`;
+document.title=D.title;$('ti').textContent=D.title;$('sub').innerHTML=mk(D.subtitle);
+$('hr').innerHTML=`<th>${G}</th>`+COLS.map(c=>`<th${c[1]==='hook'?' class="h"':''}>${esc(c[0])}</th>`).join('')+'<th class="ofc">官方依据</th>';
 let k=0;
-$('bb').innerHTML=D.stages.map((g,gi)=>g.modules.map((r,ri)=>{k++;return `<tr class="g${gi%2}${ri===g.modules.length-1?' last':''}">${ri===0?`<td class="st" rowspan="${g.modules.length}"><span class="n">【阶段${cn[gi]||gi+1}】</span><span class="t">${esc(g.name)}</span><span class="s">（${esc(g.note)}）</span></td>`:''}<td class="md">${k}. ${esc(r.module)}</td><td>${mk(r.work)}</td><td>${mk(r.hook)}</td><td class="out">${esc(r.output)}</td><td class="of ofc">${esc(r.official)}</td></tr>`}).join('')).join('');
+$('bb').innerHTML=D.stages.map((g,gi)=>g.modules.map((r,ri)=>{k++;return `<tr class="g${gi%2}${ri===g.modules.length-1?' last':''}">${ri===0?`<td class="st" rowspan="${g.modules.length}">${glabel(g,gi)}<span class="s">（${esc(g.note)}）</span></td>`:''}${COLS.map(c=>`<td class="${c[2]}">${c[1]==='module'?num(k)+' '+esc(r.module):c[3]?mk(r[c[1]]):esc(r[c[1]])}</td>`).join('')}<td class="of ofc">${esc(r.official)}</td></tr>`}).join('')).join('');
 $('ex').innerHTML=(D.extras||[]).map(x=>`<div class="sec"><h2>${esc(x.title)}</h2>${x.lead?`<p class="lead">${mk(x.lead)}</p>`:''}${x.code?`<div class="code"><button type="button" data-code>复制</button><pre>${esc(x.code)}</pre></div>`:`<div class="scroll"><table class="sm stack"><thead><tr>${x.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td>${mk(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}${x.foot?`<p class="note">${mk(x.foot)}</p>`:''}</div>`).join('');
 document.querySelectorAll('[data-code]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='已复制'}catch(e){b.textContent='请手动复制'}setTimeout(()=>b.textContent='复制',1800)}));
 if(D.mnemonic){$('vl').innerHTML=D.mnemonic.lines.map(esc).join('<br>');$('vn').textContent=D.mnemonic.note||''}else $('vs').remove();
 $('src').innerHTML=(D.sources||[]).map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a>${s.note?`（${esc(s.note)}）`:''}</li>`).join('');
 const tb=$('big'),tg=$('tg'),msg=$('msg');
 if(!D.stages.some(g=>g.modules.some(m=>m.official)))tg.remove();
-else tg.addEventListener('click',()=>{const on=tb.classList.toggle('show');tg.setAttribute('aria-pressed',on);tg.textContent=on?'隐藏「官方要点」列':'显示「官方要点」列'});
+else tg.addEventListener('click',()=>{const on=tb.classList.toggle('show');tg.setAttribute('aria-pressed',on);tg.textContent=on?'隐藏「官方依据」列':'显示「官方依据」列'});
 $('cp').addEventListener('click',async()=>{
  const md=s=>String(s??'').replace(/【(.+?)】/g,'**$1**').replace(/〔(.+?)〕/g,'**$1**').replace(/\|/g,'\\|');let n=0;
- let out=`| 阶段 | 工作模块 | 核心工作 | 记忆钩子：${D.scenario} | 关键产出 |\n|---|---|---|---|---|\n`;
- D.stages.forEach((g,gi)=>g.modules.forEach((r,ri)=>{n++;out+=`| ${ri===0?`**阶段${cn[gi]||gi+1}：${md(g.name)}**（${md(g.note)}）`:''} | ${n}. ${md(r.module)} | ${md(r.work)} | ${md(r.hook)} | ${md(r.output)} |\n`}));
+ let out=`| ${G} | ${COLS.map(c=>c[0]).join(' | ')} |\n|${'---|'.repeat(COLS.length+1)}\n`;
+ D.stages.forEach((g,gi)=>g.modules.forEach((r,ri)=>{n++;out+=`| ${ri===0?`**${ST?'':'阶段'+(cn[gi]||gi+1)+'：'}${md(g.name)}**（${md(g.note)}）`:''} | ${COLS.map(c=>c[1]==='module'?num(n)+' '+md(r.module):md(r[c[1]])).join(' | ')} |\n`}));
  try{await navigator.clipboard.writeText(out);msg.textContent='已复制 Markdown 表格，可直接粘贴到飞书或 Notion。'}catch(e){msg.textContent='浏览器拒绝了复制，请手动选中表格复制。'}
 });
 }

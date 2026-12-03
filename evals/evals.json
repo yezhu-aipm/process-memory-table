@@ -1,6 +1,6 @@
 {
   "skill": "process-memory-table",
-  "version": "1.0.0",
+  "version": "1.2.0",
   "note": "Run each query with and without the skill loaded (baseline vs skill), then check expected_behavior by hand or with an LLM grader. Scenario 5 is a negative case: the skill should NOT take over.",
   "evals": [
     {
@@ -44,10 +44,29 @@
       ]
     },
     {
+      "id": 6,
+      "query": "参考 Anthropic 和 OpenAI 的官方教程，帮我整理 System Prompt 的构成模块，做成大表格，加记忆钩子。",
+      "expected_behavior": [
+        "Chooses structure mode: master table columns 分层 / 模块 / 作用 / 要点 / 常见错误 / 记忆钩子",
+        "8–14 non-overlapping components grouped into 3–5 layers, numbered ①②③",
+        "Hooks are items of one scenario's kit (e.g. 新员工入职资料包), not actions from different scenarios",
+        "Adds a short 撰写流程 companion table that references component numbers instead of repeating them",
+        "Includes a copyable skeleton template commented with component numbers"
+      ]
+    },
+    {
       "id": 5,
       "query": "帮我把这段 Python 代码里的 bug 修一下。",
       "expected_behavior": [
         "Skill is not triggered; the request is handled as normal coding work"
+      ]
+    },
+    {
+      "id": 7,
+      "query": "Agent 的架构由哪些部分组成？另外上线流程是怎样的？",
+      "expected_behavior": [
+        "Detects both structure and process signals; uses structure as the master table and process as the companion",
+        "States the chosen mode in one line"
       ]
     }
   ]

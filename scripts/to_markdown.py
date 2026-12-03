@@ -8,6 +8,7 @@ import re
 import sys
 
 CN = "一二三四五六七八九十"
+CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
 
 
 def md(s):
@@ -21,20 +22,28 @@ def main(path):
     with open(path, encoding="utf-8") as f:
         d = json.load(f)
     out = [f"# {d['title']}", "", md(d.get("subtitle", "")), ""]
+    structure = d.get("mode") == "structure"
     has_official = any(m.get("official") for g in d["stages"] for m in g["modules"])
-    head = ["阶段", "工作模块", "核心工作", f"记忆钩子：{d.get('scenario', '')}", "关键产出"]
+    hook = f"记忆钩子：{d.get('scenario', '')}"
+    if structure:
+        cols = [("模块", "module"), ("作用", "role"), ("要点", "tips"), ("常见错误", "pitfalls"), (hook, "hook")]
+    else:
+        cols = [("工作模块", "module"), ("核心工作", "work"), (hook, "hook"), ("关键产出", "output")]
     if has_official:
-        head.append("官方要点")
+        cols.append(("官方依据", "official"))
+    head = ["分层" if structure else "阶段"] + [c[0] for c in cols]
     out += ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     n = 0
     for gi, g in enumerate(d["stages"]):
         label = CN[gi] if gi < len(CN) else str(gi + 1)
         for ri, m in enumerate(g["modules"]):
             n += 1
-            stage = f"**阶段{label}：{md(g['name'])}**（{md(g['note'])}）" if ri == 0 else ""
-            row = [stage, f"{n}. {md(m['module'])}", md(m["work"]), md(m["hook"]), md(m["output"])]
-            if has_official:
-                row.append(md(m.get("official")))
+            num = CIRCLED[n - 1] if structure and n <= len(CIRCLED) else f"{n}."
+            if ri == 0:
+                stage = f"**{md(g['name'])}**（{md(g['note'])}）" if structure else f"**阶段{label}：{md(g['name'])}**（{md(g['note'])}）"
+            else:
+                stage = ""
+            row = [stage] + [f"{num} {md(m['module'])}" if key == "module" else md(m.get(key)) for _, key in cols]
             out.append("| " + " | ".join(row) + " |")
     for x in d.get("extras", []):
         out += ["", f"## {x['title']}", ""]
