@@ -76,7 +76,7 @@ Optional last column for both: 官方依据 (one cited reminder per row). Full s
 
 ### 6. Companion tables
 
-1. **Cross-view tables** (see step 0). In process mode, separate the one-time **搭建流程** (master table) from the repeated **执行流程** (what happens on every run): give the latter its own table — 步骤 ｜ 做什么 ｜ 用到的主表模块 ｜ 记忆钩子 — placed right after the master table. Keep it short and reference the master table's module numbers so the two never repeat each other. Skip it if the other view adds nothing (e.g. a structure with no meaningful build order).
+1. **Cross-view tables** (see step 0). In process mode, separate the one-time **搭建流程** (master table) from the repeated **执行流程** (what happens on every run): give the latter its own table, placed right after the master table. Keep it light enough to start from: **at most 5 steps and 3 columns** (步骤 ｜ 做什么 ｜ 记忆钩子), ideally summarised as a few one-character verbs (e.g. 跑、判、比、定). Fold fine-grained steps into these instead of listing them. Keep it short and reference the master table's module numbers so the two never repeat each other. Skip it if the other view adds nothing (e.g. a structure with no meaningful build order).
 2. **Reusable template** — when the topic yields an artefact (a prompt, a doc), give a copyable skeleton as a `code` extra, commented with module numbers.
 3. **Confusable concepts (always)** — 2–4 pairs the learner mixes up: 概念 ｜ 区别 / 回答的问题 ｜ 具体例子 ｜ 记忆钩子.
 4. Optional: method comparison, vendor comparison, core principles (5–8 rows).

@@ -30,7 +30,7 @@ Two modes share one template. Process mode below first, then structure mode.
 
 | Main mode | Companion | Columns |
 |---|---|---|
-| process | 执行流程表（体系搭好后反复运行时） | 步骤 ｜ 做什么 ｜ 用到的主表模块 ｜ 记忆钩子 |
+| process | 执行流程表（体系搭好后反复运行时；≤ 5 步） | 步骤 ｜ 做什么 ｜ 记忆钩子 |
 | process | 构成要素表 | 构成要素 ｜ 功能 ｜ 由哪些模块产出 ｜ 记忆钩子 |
 | structure | 撰写 / 组装流程表 | 步骤 ｜ 做什么 ｜ 对应模块 |
 
