@@ -10,7 +10,7 @@
     "stages": [{"name": "阶段名 / 分层名", "note": "一句话说明",
                 "modules": [
                   process 模式：{"module": "", "work": "核心工作，用【】高亮", "hook": "〔场景动作〕：解释", "output": "关键产出", "official": "可选"}
-                  structure 模式：{"module": "", "role": "作用", "tips": "要点，用【】高亮", "pitfalls": "常见错误", "hook": "〔场景物件〕：解释", "official": "可选"}
+                  structure 模式：{"module": "", "role": "作用", "tips": "要点，用【】高亮", "pitfalls": "反例", "hook": "〔场景物件〕：解释", "official": "可选"}
                 ]}],
     "extras": [{"title": "", "lead": "", "headers": ["", ""], "rows": [["", ""]], "foot": "可选"},
                {"title": "", "lead": "", "code": "可复制的模板或代码，渲染为带复制按钮的代码块"}],
@@ -489,7 +489,7 @@ const mk=s=>esc(s).replace(/【(.+?)】/g,'<b class="y">$1</b>').replace(/〔(.+
 const cn=['一','二','三','四','五','六','七','八','九','十'],ci='①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳';
 const ST=D.mode==='structure';
 // column spec: [header, field, cell class, highlight?]
-const COLS=ST?[['模块','module','md'],['作用','role','rl'],['要点','tips','',1],['常见错误','pitfalls','pf',1],['记忆钩子：'+(D.scenario||''),'hook','',1]]
+const COLS=ST?[['模块','module','md'],['作用','role','rl'],['要点','tips','',1],['反例','pitfalls','pf',1],['记忆钩子：'+(D.scenario||''),'hook','',1]]
              :[['工作模块','module','md'],['核心工作','work','',1],['记忆钩子：'+(D.scenario||''),'hook','',1],['关键产出','output','out']];
 const G=ST?'分层':'阶段';
 const num=(k)=>ST?(ci[k-1]||k+'.'):k+'.';

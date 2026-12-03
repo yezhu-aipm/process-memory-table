@@ -21,7 +21,7 @@ Two modes share one template. Process mode below first, then structure mode.
 | 2 | 模块 | `① 名词短语`, circled numbers across the whole table | ≤ 8 字 |
 | 3 | 作用 | what problem it solves | ≤ 20 字 |
 | 4 | 要点 | how to write it well; 1–2 `【】` highlights | 30–70 字 |
-| 5 | 常见错误 | 1–2 concrete mistakes | 20–50 字 |
+| 5 | 反例 | 1–2 concrete bad ways to write it, quoting the bad line where possible | 20–50 字 |
 | 6 | 记忆钩子：<场景> | `〔场景物件〕：解释` | 15–40 字 |
 | 7 | 官方依据 (optional) | `来源：一句提醒` | ≤ 60 字 |
 

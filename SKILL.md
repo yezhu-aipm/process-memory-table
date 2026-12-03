@@ -53,7 +53,7 @@ Search and read the primary sources; never write from memory. For AI topics, sta
 ### 3. Write the main cells
 
 - **Process — 核心工作:** 1–2 sentences, what → how. From module 2 on, open with the previous module's output where it fits (`把上一步的「成功标准」拆成……`).
-- **Structure — 作用 / 要点 / 常见错误:** 作用 = what problem the component solves (short phrase); 要点 = how to write it well; 常见错误 = 1–2 concrete mistakes.
+- **Structure — 作用 / 要点 / 反例:** 作用 = what problem the component solves (short phrase); 要点 = how to write it well; 反例 = 1–2 concrete bad ways to write it, quoting the bad line where possible.
 - Mark 1–2 key phrases per cell with `【】` (rendered yellow).
 
 ### 4. One scenario, isomorphic hooks
@@ -69,7 +69,7 @@ Format: `〔场景动作或物件〕：一句解释` (`〔〕` rendered cyan). B
 | Mode | Columns (fixed order) |
 |---|---|
 | process | 阶段 ｜ 工作模块 ｜ 核心工作 ｜ 记忆钩子：<场景> ｜ 关键产出 |
-| structure | 分层 ｜ 模块 ｜ 作用 ｜ 要点 ｜ 常见错误 ｜ 记忆钩子：<场景> |
+| structure | 分层 ｜ 模块 ｜ 作用 ｜ 要点 ｜ 反例 ｜ 记忆钩子：<场景> |
 
 Optional last column for both: 官方依据 (one cited reminder per row). Full spec: [references/table-spec.md](references/table-spec.md).
 
