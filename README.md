@@ -2,7 +2,7 @@
 
 > 把「官方教程里的流程」变成「一张能背下来的大表格」。
 
-一个 Agent Skill：给它一个主题（比如「AI 产品评测体系的搭建流程」），它会先检索 Anthropic / OpenAI 等官方一手资料，再整理成**阶段 × 模块**的统一大表格，配上**贯穿同一个生活场景**的记忆钩子、关键产出，以及易混概念辨析等补充小表格。
+一个 Agent Skill：给它一个主题（比如「AI 产品评测体系的搭建流程」「System Prompt 撰写架构」），它会先检索 Anthropic / OpenAI 等官方一手资料，再整理成**阶段 × 模块**的统一大表格，配上**贯穿同一个生活场景**的记忆钩子、关键产出，以及易混概念辨析等补充小表格。
 
 核心思路：先检索、再搭骨架、再写内容；用一个能撑满全表的生活场景做记忆钩子；交付前按清单自检，不合格就回炉。一句话就能拿到可直接用于学习、面试和分享的终版表格。
 
@@ -15,6 +15,8 @@
 
 完整示例（6 阶段 / 18 模块 / 4 张补充表）：[references/example-ai-eval.md](references/example-ai-eval.md)
 HTML 可视化版：用浏览器打开 [assets/table-template.html](assets/table-template.html)
+
+第二个示例（System Prompt 撰写架构，6 阶段 / 17 模块，附可复制的提示词骨架）：数据见 [assets/example-system-prompt.json](assets/example-system-prompt.json)，替换进模板即可渲染。
 
 ## 工作流程
 
@@ -53,7 +55,8 @@ process-memory-table/
 │   └── example-ai-eval.md        # 完整示例：AI 产品评测体系（质量标杆）
 ├── assets/
 │   ├── table-template.html       # HTML 渲染模板（深浅色、手机适配、复制为 Markdown）
-│   └── example-ai-eval.json      # 示例数据
+│   ├── example-ai-eval.json      # 示例数据：AI 产品评测体系
+│   └── example-system-prompt.json # 示例数据：System Prompt 撰写架构（含可复制骨架）
 ├── scripts/
 │   └── to_markdown.py            # 数据 JSON → Markdown 表格
 └── evals/

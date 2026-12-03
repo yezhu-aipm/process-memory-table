@@ -1,6 +1,6 @@
 ---
 name: process-memory-table
-description: Researches official documentation (Anthropic, OpenAI and other primary sources) for a process or methodology, then turns it into one structured "stage × module" master table with a single-scenario memory hook column, key outputs, and companion tables for confusable concepts, methods, principles and terms. Use when the user asks to learn, summarize, memorize or present a "搭建流程 / 从零到一流程 / 工作流程 / 方法论", wants it 结构化、做成大表格, or asks for 记忆钩子 / 生活化比喻 / 口诀.
+description: Researches official documentation (Anthropic, OpenAI and other primary sources) for a process, methodology or writing framework, then turns it into one structured "stage × module" master table with a single-scenario memory hook column, key outputs, and companion tables for confusable concepts, methods, principles and terms. Use when the user asks to learn, summarize, memorize or present a "搭建流程 / 从零到一流程 / 工作流程 / 方法论 / 撰写架构 / 框架 / 体系", wants it 结构化、可复用、做成大表格, or asks for 记忆钩子 / 生活化比喻 / 口诀.
 ---
 
 # Process Memory Table
@@ -72,6 +72,7 @@ Anything that does not fit a cell goes into small tables after the master table:
 - Core principles — 5–8 rows.
 - Term glossary — columns 术语 ｜ 定义 ｜ 记忆钩子. 术语 = `中文（English）`; 定义 = one sentence on what it is and what it is for; 记忆钩子 = `〔场景动作〕：解释` in the same scenario as the master table.
 - Mnemonic — 3–4 lines covering every stage.
+- Reusable template — when the topic produces an artefact (a prompt, a doc, a config), give a copyable skeleton as a `code` extra.
 - Sources — only pages actually read.
 
 ### 7. Quality check (feedback loop)

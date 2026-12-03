@@ -8,7 +8,8 @@
     "sources": [{"title": "", "url": "", "note": "可选"}],
     "stages": [{"name": "阶段名", "note": "一句话说明",
                 "modules": [{"module": "", "work": "核心工作，用【】高亮", "hook": "〔场景动作〕：解释", "output": "", "official": "可选"}]}],
-    "extras": [{"title": "", "lead": "", "headers": ["", ""], "rows": [["", ""]], "foot": "可选"}],
+    "extras": [{"title": "", "lead": "", "headers": ["", ""], "rows": [["", ""]], "foot": "可选"},
+               {"title": "", "lead": "", "code": "可复制的模板或代码，渲染为带复制按钮的代码块"}],
     "mnemonic": {"lines": [""], "note": ""}
   }
   Highlight syntax: 【…】 = yellow key action, 〔…〕 = cyan scenario hook.
@@ -51,6 +52,7 @@ button[aria-pressed=true]{background:var(--stage);color:#fff;border-color:var(--
 .sm th{background:var(--chip);text-align:start;padding:10px 12px;border:1px solid var(--line)}
 .sm td{padding:10px 12px;border:1px solid var(--line);vertical-align:top}.sm td:first-child{font-weight:700}
 .sec{margin-top:44px}
+.code{position:relative}.code pre{overflow-x:auto;background:#121219;color:#e8e6f2;border-radius:14px;padding:20px;margin:0;font:13.5px/1.65 ui-monospace,"JetBrains Mono",Menlo,monospace;white-space:pre-wrap;word-break:break-word}.code button{position:absolute;top:10px;right:10px;background:var(--stage);color:#fff;border:0}
 .verse{background:var(--stage);color:#fff;border-radius:16px;padding:clamp(20px,3vw,36px);margin-top:44px}.verse h2{color:#ffe56b}
 .verse p{font-size:clamp(18px,2.2vw,22px);line-height:1.7;margin:8px 0 0;font-weight:700}.verse small{display:block;margin-top:12px;color:#d9ccff;font-size:15px}
 .src{font-size:15px;color:var(--mut)}.src a{color:var(--hook)}
@@ -482,7 +484,8 @@ const cn=['一','二','三','四','五','六','七','八','九','十'];
 document.title=D.title;$('ti').textContent=D.title;$('sub').innerHTML=mk(D.subtitle);$('hh').textContent='记忆钩子：'+(D.scenario||'');
 let k=0;
 $('bb').innerHTML=D.stages.map((g,gi)=>g.modules.map((r,ri)=>{k++;return `<tr class="g${gi%2}${ri===g.modules.length-1?' last':''}">${ri===0?`<td class="st" rowspan="${g.modules.length}"><span class="n">【阶段${cn[gi]||gi+1}】</span><span class="t">${esc(g.name)}</span><span class="s">（${esc(g.note)}）</span></td>`:''}<td class="md">${k}. ${esc(r.module)}</td><td>${mk(r.work)}</td><td>${mk(r.hook)}</td><td class="out">${esc(r.output)}</td><td class="of ofc">${esc(r.official)}</td></tr>`}).join('')).join('');
-$('ex').innerHTML=(D.extras||[]).map(x=>`<div class="sec"><h2>${esc(x.title)}</h2>${x.lead?`<p class="lead">${mk(x.lead)}</p>`:''}<div class="scroll"><table class="sm stack"><thead><tr>${x.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td>${mk(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>${x.foot?`<p class="note">${mk(x.foot)}</p>`:''}</div>`).join('');
+$('ex').innerHTML=(D.extras||[]).map(x=>`<div class="sec"><h2>${esc(x.title)}</h2>${x.lead?`<p class="lead">${mk(x.lead)}</p>`:''}${x.code?`<div class="code"><button type="button" data-code>复制</button><pre>${esc(x.code)}</pre></div>`:`<div class="scroll"><table class="sm stack"><thead><tr>${x.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td>${mk(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}${x.foot?`<p class="note">${mk(x.foot)}</p>`:''}</div>`).join('');
+document.querySelectorAll('[data-code]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='已复制'}catch(e){b.textContent='请手动复制'}setTimeout(()=>b.textContent='复制',1800)}));
 if(D.mnemonic){$('vl').innerHTML=D.mnemonic.lines.map(esc).join('<br>');$('vn').textContent=D.mnemonic.note||''}else $('vs').remove();
 $('src').innerHTML=(D.sources||[]).map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a>${s.note?`（${esc(s.note)}）`:''}</li>`).join('');
 const tb=$('big'),tg=$('tg'),msg=$('msg');

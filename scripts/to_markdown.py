@@ -40,8 +40,11 @@ def main(path):
         out += ["", f"## {x['title']}", ""]
         if x.get("lead"):
             out += [md(x["lead"]), ""]
-        out += ["| " + " | ".join(x["headers"]) + " |", "|" + "---|" * len(x["headers"])]
-        out += ["| " + " | ".join(md(c) for c in r) + " |" for r in x["rows"]]
+        if x.get("code"):
+            out += ["```xml", x["code"], "```"]
+        else:
+            out += ["| " + " | ".join(x["headers"]) + " |", "|" + "---|" * len(x["headers"])]
+            out += ["| " + " | ".join(md(c) for c in r) + " |" for r in x["rows"]]
         if x.get("foot"):
             out += ["", md(x["foot"])]
     if d.get("mnemonic"):
