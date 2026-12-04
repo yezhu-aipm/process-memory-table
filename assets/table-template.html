@@ -16,6 +16,7 @@
     "extras": [{"title": "", "lead": "", "headers": ["", ""], "rows": [["", ""]], "foot": "可选"},
                {"title": "", "lead": "", "code": "可复制的模板或代码，渲染为带复制按钮的代码块"},
                {"title": "", "headers": [...], "groups": [{"head": ["合并的左侧格", ...], "rows": [["每行的格", ...]], "tail": ["可选：合并的右侧格"], "color": "可选：第二列底色"}]}],
+    "labels": "可选：改列名，如 {\"role\": \"一句话原理\", \"tips\": \"适合场景与优点\", \"pitfalls\": \"缺点 / 边界\", \"group\": \"分类\", \"module\": \"方案\"}",
     "mnemonic": {"lines": [""], "note": ""}
   }
   Highlight syntax: 【…】 = yellow key action, 〔…〕 = cyan scenario hook.
@@ -46,7 +47,7 @@ button[aria-pressed=true]{background:var(--stage);color:#fff;border-color:var(--
 .note{font-size:14px;color:var(--mut);margin-top:10px}
 .big{width:100%;border-collapse:collapse;font-size:15px;background:var(--cell)}
 .big th{background:var(--stage);color:#fff;font-size:15px;padding:14px 10px;border:1px solid #2a1a55}.big th.h{background:#1f7f97}
-.big td{border:1px solid var(--line);border-bottom-style:dashed;padding:12px 14px;vertical-align:middle}
+.big td{border:1px solid var(--line);border-bottom-style:dashed;padding:12px 14px;vertical-align:middle;white-space:pre-line}
 .big td.st{background:var(--stage);color:#fff;text-align:center;font-weight:700;border-color:#2a1a55;border-bottom-style:solid;width:200px}
 .big td.ph{background:var(--stage);color:#fff;text-align:center;font-weight:700;border-color:#2a1a55;border-bottom-style:solid;width:110px}.ph .t{display:block;color:#fff}
 .big.phased tr.g0 td.st{background:var(--teal)}.big.phased tr.g1 td.st{background:var(--brown)}.big.phased td.st{border-color:rgba(0,0,0,.35)}
@@ -502,7 +503,8 @@ const ST=D.mode==='structure';
 // column spec: [header, field, cell class, highlight?]
 const COLS=ST?[['模块','module','md'],['功能','role','rl'],['要点','tips','',1],['反例','pitfalls','pf',1],['记忆钩子：'+(D.scenario||''),'hook','',1]]
              :[['工作模块','module','md'],['核心工作','work','',1],['记忆钩子：'+(D.scenario||''),'hook','',1],['关键产出','output','out'],['完成标准','done','dn']];
-const G=ST?'分层':'阶段';
+const L=D.labels||{};COLS.forEach(c=>{if(L[c[1]])c[0]=L[c[1]]});
+const G=L.group||(ST?'分层':'阶段');
 const num=(k)=>ST?(ci[k-1]||k+'.'):k+'.';
 const glabel=(g,gi)=>ST?`<span class="t">${esc(g.name)}</span>`:`<span class="n">【阶段${cn[gi]||gi+1}】</span><span class="t">${esc(g.name)}</span>`;
 document.title=D.title;$('ti').textContent=D.title;$('sub').innerHTML=mk(D.subtitle);

@@ -70,3 +70,7 @@ Visual language (from the user's own reference table):
 | Font size | every table cell and header the same size (15px); emphasis comes from colour and weight, not size |
 
 The template already handles light/dark, phone layout (rows stack into cards), the optional 官方依据 toggle and a "copy as Markdown" button. Only edit the JSON data block.
+
+## Custom column names
+
+When the fixed column names do not fit the topic (e.g. a solution-selection table), set `labels` in the JSON: `{"group": "分类", "module": "方案", "role": "一句话原理", "tips": "适合场景与优点", "pitfalls": "缺点 / 边界"}`. Keep the column order and the hook column.

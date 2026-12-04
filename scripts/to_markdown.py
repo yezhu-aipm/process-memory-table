@@ -29,10 +29,12 @@ def main(path):
         cols = [("模块", "module"), ("功能", "role"), ("要点", "tips"), ("反例", "pitfalls"), (hook, "hook")]
     else:
         cols = [("工作模块", "module"), ("核心工作", "work"), (hook, "hook"), ("关键产出", "output"), ("完成标准", "done")]
+    labels = d.get("labels", {})
+    cols = [(labels.get(k, h), k) for h, k in cols]
     if has_official:
         cols.append(("官方依据", "official"))
     phased = any(g.get("phase") for g in d["stages"])
-    head = ([d.get("phaseLabel", "生命周期")] if phased else []) + ["分层" if structure else "阶段"] + [c[0] for c in cols]
+    head = ([d.get("phaseLabel", "生命周期")] if phased else []) + [labels.get("group", "分层" if structure else "阶段")] + [c[0] for c in cols]
     out += ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     n = 0
     last_phase = None
