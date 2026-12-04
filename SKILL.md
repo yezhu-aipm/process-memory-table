@@ -23,7 +23,7 @@ Progress:
 - [ ] 3. Write the main cells
 - [ ] 4. Pick ONE scenario and write hooks
 - [ ] 5. Assemble the master table
-- [ ] 6. Add the cross-view table + other companion tables
+- [ ] 6. Add the cross-view table + other companion tables (full doc → 6b skeleton)
 - [ ] 7. Run the quality check, fix, re-check
 - [ ] 8. Render (Markdown, or HTML from the template)
 ```
@@ -87,6 +87,27 @@ Optional last column for both: 官方依据 (one cited reminder per row). Full s
 8. Mnemonic — 3–4 lines covering every stage or layer.
 9. Sources — only pages actually read.
 
+**Pick companions by what the topic needs, not by a fixed list.** A finished doc on evaluation needed 7 sub-tables (数据构成、Rubric、Grader、报告、Badcase 定位…); a RAG doc needed 4 (选型、链路构成、切分与检索对比、评测指标). Each companion must answer a question the master table leaves open; if a sibling doc already has the table (e.g. Badcase 细分排查), point to it instead of copying.
+
+### 6b. Document skeleton (finished-doc layout)
+
+When the output is a full document rather than a single table, lay it out like the user's finalized docs:
+
+```
+【主题】标题 Vx.x——作者
+作者：<署名> · 参考 <官方来源> 整理。<N 个阶段、M 个模块，记忆钩子统一用〔场景〕>
+一、<主题>的本质 / 选型        ← 先回答「是什么、什么时候该用」，一张表
+二、总表                        ← 主表（左侧上级分组 + 阶段 + 模块…）
+   二-1.【名称】<子表>          ← 每张子表首行写「⭐说明：对应总表第 X 步。」+ 一句用途
+   二-2.【名称】<子表>             构成要素类子表最后加「总表」列，写对应模块编号
+三、原则 / 角色分工             ← 拿不准时回看的 5–8 条
+四、核心术语对照                ← 中文（English）｜定义｜记忆钩子，按分组
+口诀 + 官方来源
+```
+
+- Sub-table titles use `【】` around the object name (`二-3.【RAG 评测】指标`); quotes inside text use `「」`.
+- Every sub-table still obeys the grouping rule and the ~5×5 size limit.
+
 ### 7. Quality check (feedback loop)
 
 - [ ] Mode matches what the user wants to know (order vs composition)
@@ -97,6 +118,7 @@ Optional last column for both: 官方依据 (one cited reminder per row). Full s
 - [ ] Process: every row has a checkable 完成标准; one-time build and repeated execution are not mixed in the master table
 - [ ] Confusable-concepts table present; glossary has no duplicates of other tables
 - [ ] Every link is a page that was actually opened
+- [ ] Full doc: each sub-table opens with ⭐说明 naming the master-table steps it serves; the set of sub-tables fits this topic
 
 Fix and re-check until all pass.
 
@@ -105,6 +127,9 @@ Fix and re-check until all pass.
 - Default: Markdown.
 - Visual / shareable / printable: copy [assets/table-template.html](assets/table-template.html) and replace only the JSON in `<script type="application/json" id="data">` (set `"mode"`). Schema at the top of the file; filled examples: [assets/example-ai-eval.json](assets/example-ai-eval.json) (process), [assets/example-system-prompt.json](assets/example-system-prompt.json) (structure).
 - `python scripts/to_markdown.py data.json` turns the same JSON into Markdown.
+- Line breaks inside a cell: write `\n` in the JSON (cells use `white-space: pre-line`); `<br>` is escaped and shows as text.
+- The header comment of the template also mentions the data tag, so when injecting by script, match the real tag on its own line (`\n<script type="application/json" id="data">`), not the first occurrence.
+- Process example with a full finished-doc layout: [assets/example-rag.json](assets/example-rag.json).
 
 ## Follow-up requests
 
