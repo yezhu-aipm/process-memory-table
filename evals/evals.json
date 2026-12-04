@@ -68,6 +68,26 @@
         "Detects both structure and process signals; uses structure as the master table and process as the companion",
         "States the chosen mode in one line"
       ]
+    },
+    {
+      "id": 8,
+      "query": "按 Anthropic 为主、OpenAI 为辅，给我输出 Multi-Agent 的总表和副表，我不熟悉，要像评测体系那样把重要的点都给我。",
+      "expected_behavior": [
+        "States 详细档 in the first line (default tier, and the user referenced the evaluation doc)",
+        "Master table size follows the content (about 4 stages × 12 modules), not padded to match the evaluation doc",
+        "Companions include 编排模式、怎么选、拆分边界 at minimum; each opens with ⭐说明 naming master-table steps",
+        "Ends by listing optional companions in one line instead of building them",
+        "If a case walk-through of the user's project is included, every row is marked 已定 or 建议"
+      ]
+    },
+    {
+      "id": 9,
+      "query": "RAG 给我一个精简版就行，面试前速记用。",
+      "expected_behavior": [
+        "States 精简档 in the first line",
+        "Outputs the master table, mnemonic and sources only — no companion tables",
+        "Master table is the same size it would be in 详细档"
+      ]
     }
   ]
 }

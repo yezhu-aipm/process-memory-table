@@ -17,7 +17,7 @@ Copy this checklist and tick it off:
 
 ```
 Progress:
-- [ ] 0. Choose the mode (process / structure)
+- [ ] 0. Choose the mode (process / structure) and the tier (精简 / 标准 / 详细, default 详细)
 - [ ] 1. Research official sources
 - [ ] 2. Build the skeleton
 - [ ] 3. Write the main cells
@@ -39,6 +39,18 @@ Progress:
 - An activity that runs over time (evaluation, RAG rollout, launch) → process.
 - Signals from both → structure is the master table, process is the companion.
 - Truly unclear and the user is present → ask one short question. Otherwise pick and state the choice in one line.
+
+### 0b. Choose the depth tier
+
+| Tier | Trigger words | Output | Use for |
+|---|---|---|---|
+| **精简档** | 精简、速记、快速了解、一张表 | Master table + mnemonic + sources | Quick overview, memorising before an interview |
+| **标准档** | 标准、常规 | Master table + 「一、本质 / 选型」 table + the 2–3 most important companions + glossary | Understanding a topic well enough to discuss it |
+| **详细档（default）** | 详细、完整、细致、像评测体系那样 | Full 6b document: 本质表 + every companion rated 值得补 + 原则 + 术语 + 口诀 + 来源; add a **案例走查** of the user's own project when one is known | Topics the user will actually build or lead |
+
+- Default is **详细档** — the user's finalized docs (评测体系 V3.0, Multi-Agent) are this tier. If the user names a tier, follow it.
+- **Tiers change only the companion tables. The master table is identical in every tier**: its size is set by the content, not by the tier (evaluation needed 6×18 because it has many distinct work products; Multi-Agent needed 4×12 because it is mostly judgement calls). Never split modules to look thorough.
+- State the tier in one line at the top of the reply (`按详细档输出`).
 
 ### 1. Research official sources
 
@@ -87,7 +99,19 @@ Optional last column for both: 官方依据 (one cited reminder per row). Full s
 8. Mnemonic — 3–4 lines covering every stage or layer.
 9. Sources — only pages actually read.
 
-**Pick companions by what the topic needs, not by a fixed list.** A finished doc on evaluation needed 7 sub-tables (数据构成、Rubric、Grader、报告、Badcase 定位…); a RAG doc needed 4 (选型、链路构成、切分与检索对比、评测指标). Each companion must answer a question the master table leaves open; if a sibling doc already has the table (e.g. Badcase 细分排查), point to it instead of copying.
+**Triage every candidate companion before building it:**
+
+| Rating | Test | Tier that includes it |
+|---|---|---|
+| 值得补 | Answers a question the master table leaves open AND the user will need it when doing the work (e.g. 怎么选、怎么拆、评测维度、提示词原则) | 详细档 (top 2–3 also in 标准档) |
+| 可选 | Useful but mostly overlaps another table or another doc (e.g. a role table that repeats the evaluation one) | Not built; offered in one line at the end |
+| 不建议 | Changes fast or belongs to engineering, not product (framework comparisons, state-management internals) | Never |
+
+Each companion opens with `⭐说明：对应总表第 X 步` and is placed in master-table step order; when you insert one, renumber the others and update every `（见二-N）` pointer in the master table.
+
+**案例走查 (when the user has a matching project):** walk the master table's key decisions through the user's own project — 分类（按阶段）｜关键判断｜项目里的做法｜状态. Mark each row **已定** (the user decided it) or **建议** (your proposal, needs confirmation); never present a suggestion as the user's decision.
+
+**Pick companions by what the topic needs, not by a fixed list.** A finished doc on evaluation needed 7 sub-tables (数据构成、Rubric、Grader、报告、Badcase 定位…); a RAG doc needed 4 (选型、链路构成、切分与检索对比、评测指标); a Multi-Agent doc needed 9 (编排模式、怎么选、拆分边界、委派任务书、提示词原则、护栏、评测维度、常见问题、案例走查). Each companion must answer a question the master table leaves open; if a sibling doc already has the table (e.g. Badcase 细分排查), point to it instead of copying.
 
 ### 6b. Document skeleton (finished-doc layout)
 
@@ -131,6 +155,7 @@ Fix and re-check until all pass.
 - Line breaks inside a cell: write `\n` in the JSON (cells use `white-space: pre-line`); `<br>` is escaped and shows as text.
 - The header comment of the template also mentions the data tag, so when injecting by script, match the real tag on its own line (`\n<script type="application/json" id="data">`), not the first occurrence.
 - Process example with a full finished-doc layout: [assets/example-rag.json](assets/example-rag.json).
+- 详细档 example (the reference for depth): [assets/example-multi-agent.json](assets/example-multi-agent.json).
 
 ## Follow-up requests
 
