@@ -124,8 +124,9 @@ Fix and re-check until all pass.
 
 ### 8. Render
 
-- Default: Markdown.
-- Visual / shareable / printable: copy [assets/table-template.html](assets/table-template.html) and replace only the JSON in `<script type="application/json" id="data">` (set `"mode"`). Schema at the top of the file; filled examples: [assets/example-ai-eval.json](assets/example-ai-eval.json) (process), [assets/example-system-prompt.json](assets/example-system-prompt.json) (structure).
+- **Deliver both, every time:** the visual HTML table (for the user to read) **and** a `.md` file of the same content (for pasting into other AI chats — AI reads Markdown tables more accurately and with fewer tokens). Build the HTML from the JSON, then run `python scripts/to_markdown.py data.json > <title>.md`; name both files after the document title.
+- No HTML possible in the environment → Markdown only, and say so in one line.
+- HTML: copy [assets/table-template.html](assets/table-template.html) and replace only the JSON in `<script type="application/json" id="data">` (set `"mode"`). Schema at the top of the file; filled examples: [assets/example-ai-eval.json](assets/example-ai-eval.json) (process), [assets/example-system-prompt.json](assets/example-system-prompt.json) (structure).
 - `python scripts/to_markdown.py data.json` turns the same JSON into Markdown.
 - Line breaks inside a cell: write `\n` in the JSON (cells use `white-space: pre-line`); `<br>` is escaped and shows as text.
 - The header comment of the template also mentions the data tag, so when injecting by script, match the real tag on its own line (`\n<script type="application/json" id="data">`), not the first occurrence.
