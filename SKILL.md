@@ -49,7 +49,7 @@ Search and read the primary sources; never write from memory. For AI topics, sta
 - **Process:** 4–7 stages in time order, 2–4 modules each, 12–20 in total; the last stage loops back (iteration, monitoring).
 - **Structure:** 3–5 layers grouped by function (e.g. 身份层 / 行为层 / 输出层 / 防护层), 8–14 components in total.
 - Either way: each module owns one thing; no two modules own the same decision.
-- **Grouping judgement:** when the first-level groups (stages, layers, or the first column of any table) become too many to take in at a glance **and** they fall naturally into a few bigger phases, add a parent grouping column on the left (2–4 groups), e.g. 生命周期：从零搭建 / 首次评测 / 持续运行 over six stages. There is no fixed number: decide from the content, and skip it when no natural grouping exists. Write only the group name (e.g. 从零搭建). In the JSON set `phase` on each stage and `phaseLabel` for the column name.
+- **Grouping rule (applies to every table, master or companion):** when the first column has many items, add a parent grouping column on the left. Number of groups: **2–3 is the comfortable range, 4 is the normal maximum; 5 or more only in special cases** where merging would distort the content. Each group should also stay small (about 4 items or fewer). Pick groups that fall naturally out of the content (e.g. 生命周期：从零搭建 / 首次评测 / 持续运行; 变更影响：局部改动 / 全局改动 / 日常维护). Write only the group name in the cell. In the JSON set `phase` on each stage and `phaseLabel` for the column name; for companion tables use `groups`. Reason: working memory holds about 4 chunks; beyond that readers lose the overview.
 
 ### 3. Write the main cells
 

@@ -28,7 +28,7 @@ Two modes share one template. Process mode below first, then structure mode.
 
 ## Parent grouping column
 
-Add a leftmost column (default name 生命周期) when first-level groups are too many to scan and fall naturally into 2–4 bigger groups. No fixed threshold; judge from the content. Keep the cell to the group name only (e.g. 从零搭建), no extra note. With this column present the colours shift one level left: parent group = purple, stage / layer = teal and brown alternating, module = plain dark cell with bold text.
+Add a leftmost column (default name 生命周期, or any name that fits) whenever a table's first column has many items. Group count: 2–3 comfortable, 4 normal maximum, 5+ only in special cases. Keep about 4 items or fewer per group. Applies to companion tables too (use `groups`). Keep the cell to the group name only (e.g. 从零搭建), no extra note. With this column present the colours shift one level left: parent group = purple, stage / layer = teal and brown alternating, module = plain dark cell with bold text.
 
 ## Cross-view companion
 
