@@ -13,6 +13,8 @@
                   process 模式：{"module": "", "work": "核心工作，用【】高亮", "hook": "〔场景动作〕：解释", "output": "关键产出", "done": "完成标准：做到什么程度算完成", "official": "可选"}
                   structure 模式：{"module": "", "role": "功能", "tips": "要点，用【】高亮", "pitfalls": "反例", "hook": "〔场景物件〕：解释", "official": "可选"}
                 ]}],
+    "mainTitle": "可选：有前置表格时总表上方的标题，默认「二、总表」",
+    "pre": "可选：前置表格，放在总表之前，格式同 extras；最多 2 张，最好 1 张或不放",
     "extras": [{"title": "", "lead": "", "headers": ["", ""], "rows": [["", ""]], "foot": "可选"},
                {"title": "", "lead": "", "code": "可复制的模板或代码，渲染为带复制按钮的代码块"},
                {"title": "", "headers": [...], "groups": [{"head": ["合并的左侧格", ...], "rows": [["每行的格", ...]], "tail": ["可选：合并的右侧格"], "color": "可选：第二列底色"}]}],
@@ -87,6 +89,7 @@ button[aria-pressed=true]{background:var(--stage);color:#fff;border-color:var(--
   <div class="note" id="msg" aria-live="polite">黄色＝核心动作，青色＝场景钩子。</div>
 </div></header>
 <section class="band" style="padding-top:0"><div class="wrap">
+  <div id="pre"></div>
   <div class="scroll"><table class="big stack" id="big"><thead><tr id="hr"></tr></thead><tbody id="bb"></tbody></table></div>
   <div id="ex"></div>
   <div class="verse" id="vs"><h2>记忆口诀</h2><p id="vl"></p><small id="vn"></small></div>
@@ -517,7 +520,8 @@ $('bb').innerHTML=D.stages.map((g,gi)=>g.modules.map((r,ri)=>{k++;return `<tr cl
 const GC=['var(--brown)','var(--teal)','#1f3f7a','#b0407e','#4a4a5a','#5a6b2a'];
 const gtable=x=>{const H=x.headers,nh=x.groups[0].head.length,nt=(x.groups[0].tail||[]).length;
  return `<div class="scroll"><table class="sm stack gt"><thead><tr>${H.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.groups.map((g,gi)=>g.rows.map((r,ri)=>`<tr${ri===g.rows.length-1?' class="gl"':''}>${ri===0?g.head.map((c,ci)=>`<td rowspan="${g.rows.length}" data-l="${esc(H[ci])}" class="${ci===0?'ga':ci===1?'gb':'gq'}"${ci===1?` style="background:${g.color||GC[gi%GC.length]}"`:''}>${mk(c)}</td>`).join(''):''}${r.map((c,ci)=>`<td data-l="${esc(H[nh+ci])}"${ci===0?' class="go"':''}>${mk(c)}</td>`).join('')}${ri===0?(g.tail||[]).map((c,ci)=>`<td rowspan="${g.rows.length}" class="gt2" data-l="${esc(H[H.length-nt+ci])}">${mk(c)}</td>`).join(''):''}</tr>`).join('')).join('')}</tbody></table></div>`};
-$('ex').innerHTML=(D.extras||[]).map(x=>`<div class="sec"><h2>${esc(x.title)}</h2>${x.lead?`<p class="lead">${mk(x.lead)}</p>`:''}${x.groups?gtable(x):x.code?`<div class="code"><button type="button" data-code>复制</button><pre>${esc(x.code)}</pre></div>`:`<div class="scroll"><table class="sm stack"><thead><tr>${x.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td>${mk(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}${x.foot?`<p class="note">${mk(x.foot)}</p>`:''}</div>`).join('');
+const secs=a=>(a||[]).map(x=>`<div class="sec"><h2>${esc(x.title)}</h2>${x.lead?`<p class="lead">${mk(x.lead)}</p>`:''}${x.groups?gtable(x):x.code?`<div class="code"><button type="button" data-code>复制</button><pre>${esc(x.code)}</pre></div>`:`<div class="scroll"><table class="sm stack"><thead><tr>${x.headers.map(h=>`<th>${esc(h)}</th>`).join('')}</tr></thead><tbody>${x.rows.map(r=>`<tr>${r.map(c=>`<td>${mk(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div>`}${x.foot?`<p class="note">${mk(x.foot)}</p>`:''}</div>`).join('');
+$('pre').innerHTML=(D.pre||[]).length?secs(D.pre)+`<div class="sec"><h2>${esc(D.mainTitle||'二、总表')}</h2></div>`:'';$('ex').innerHTML=secs(D.extras);
 document.querySelectorAll('[data-code]').forEach(b=>b.addEventListener('click',async()=>{try{await navigator.clipboard.writeText(b.nextElementSibling.textContent);b.textContent='已复制'}catch(e){b.textContent='请手动复制'}setTimeout(()=>b.textContent='复制',1800)}));
 if(D.mnemonic){$('vl').innerHTML=D.mnemonic.lines.map(esc).join('<br>');$('vn').textContent=D.mnemonic.note||''}else $('vs').remove();
 $('src').innerHTML=(D.sources||[]).map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a>${s.note?`（${esc(s.note)}）`:''}</li>`).join('');

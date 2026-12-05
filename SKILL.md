@@ -120,7 +120,7 @@ When the output is a full document rather than a single table, lay it out like t
 ```
 【主题】标题 Vx.x——作者
 作者：<署名> · 参考 <官方来源> 整理。<N 个阶段、M 个模块，记忆钩子统一用〔场景〕>
-一、<主题>的本质 / 选型        ← 先回答「是什么、什么时候该用」，一张表
+一、<前置表格>（可选，见下）   ← 放在总表之前，先给看懂总表需要的底子
 二、总表                        ← 主表（左侧上级分组 + 阶段 + 模块…）
    二-1.【名称】<子表>          ← 每张子表首行写「⭐说明：对应总表第 X 步。」+ 一句用途
    二-2.【名称】<子表>             构成要素类子表最后加「总表」列，写对应模块编号
@@ -129,6 +129,7 @@ When the output is a full document rather than a single table, lay it out like t
 口诀 + 官方来源
 ```
 
+- **Pre-tables (前置表格) — the master table does not have to come first.** When the reader needs one piece of background to understand the master table, put that table *before* it (JSON `pre`, same format as `extras`; the page then titles the master table 「二、总表」, override with `mainTitle`). Examples: in AI 方案选型, the 「大语言模型 vs 代码程序」 comparison reads better first; in the evaluation doc, the overview table before the 搭建流程 helps. **At most 2 pre-tables; prefer 1 or none.** Use one only when the master table is clearly harder to read without it; everything else stays a sub-table after the master table. Number them 一、 (two → 一-1、一-2) so the master table stays 二 and sub-tables stay 二-N. A 本质 / 选型 table that is not needed to read the master table goes after it as an ordinary companion.
 - Sub-table titles use `【】` around the object name (`二-3.【RAG 评测】指标`); quotes inside text use `「」`.
 - Every sub-table still obeys the grouping rule and the ~5×5 size limit.
 
@@ -154,6 +155,7 @@ Fix and re-check until all pass.
 - `python scripts/to_markdown.py data.json` turns the same JSON into Markdown.
 - Line breaks inside a cell: write `\n` in the JSON (cells use `white-space: pre-line`); `<br>` is escaped and shows as text.
 - The header comment of the template also mentions the data tag, so when injecting by script, match the real tag on its own line (`\n<script type="application/json" id="data">`), not the first occurrence.
+- Pre-tables: put them in `pre` (rendered above the master table, also in the Markdown); `mainTitle` sets the master table's heading (default 「二、总表」).
 - Process example with a full finished-doc layout: [assets/example-rag.json](assets/example-rag.json).
 - 详细档 example (the reference for depth): [assets/example-multi-agent.json](assets/example-multi-agent.json).
 

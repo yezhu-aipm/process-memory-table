@@ -11,6 +11,29 @@ CN = "一二三四五六七八九十"
 CIRCLED = "①②③④⑤⑥⑦⑧⑨⑩⑪⑫⑬⑭⑮⑯⑰⑱⑲⑳"
 
 
+def sections(xs):
+    out = []
+    for x in xs:
+        out += ["", f"## {x['title']}", ""]
+        if x.get("lead"):
+            out += [md(x["lead"]), ""]
+        if x.get("groups"):
+            out += ["| " + " | ".join(x["headers"]) + " |", "|" + "---|" * len(x["headers"])]
+            for g in x["groups"]:
+                for ri, r in enumerate(g["rows"]):
+                    head = g["head"] if ri == 0 else [""] * len(g["head"])
+                    tail = g.get("tail", []) if ri == 0 else [""] * len(g.get("tail", []))
+                    out.append("| " + " | ".join(md(c) for c in head + r + tail) + " |")
+        elif x.get("code"):
+            out += ["```xml", x["code"], "```"]
+        else:
+            out += ["| " + " | ".join(x["headers"]) + " |", "|" + "---|" * len(x["headers"])]
+            out += ["| " + " | ".join(md(c) for c in r) + " |" for r in x["rows"]]
+        if x.get("foot"):
+            out += ["", md(x["foot"])]
+    return out
+
+
 def md(s):
     s = str(s or "")
     s = re.sub(r"【(.+?)】", r"**\1**", s)
@@ -35,6 +58,9 @@ def main(path):
         cols.append(("官方依据", "official"))
     phased = any(g.get("phase") for g in d["stages"])
     head = ([d.get("phaseLabel", "生命周期")] if phased else []) + [labels.get("group", "分层" if structure else "阶段")] + [c[0] for c in cols]
+    out += sections(d.get("pre", []))
+    if d.get("pre"):
+        out += ["", "## " + d.get("mainTitle", "二、总表"), ""]
     out += ["| " + " | ".join(head) + " |", "|" + "---|" * len(head)]
     n = 0
     last_phase = None
@@ -54,24 +80,7 @@ def main(path):
                     last_phase = g.get("phase")
             row = lead + [stage] + [f"{num} {md(m['module'])}" if key == "module" else md(m.get(key)) for _, key in cols]
             out.append("| " + " | ".join(row) + " |")
-    for x in d.get("extras", []):
-        out += ["", f"## {x['title']}", ""]
-        if x.get("lead"):
-            out += [md(x["lead"]), ""]
-        if x.get("groups"):
-            out += ["| " + " | ".join(x["headers"]) + " |", "|" + "---|" * len(x["headers"])]
-            for g in x["groups"]:
-                for ri, r in enumerate(g["rows"]):
-                    head = g["head"] if ri == 0 else [""] * len(g["head"])
-                    tail = g.get("tail", []) if ri == 0 else [""] * len(g.get("tail", []))
-                    out.append("| " + " | ".join(md(c) for c in head + r + tail) + " |")
-        elif x.get("code"):
-            out += ["```xml", x["code"], "```"]
-        else:
-            out += ["| " + " | ".join(x["headers"]) + " |", "|" + "---|" * len(x["headers"])]
-            out += ["| " + " | ".join(md(c) for c in r) + " |" for r in x["rows"]]
-        if x.get("foot"):
-            out += ["", md(x["foot"])]
+    out += sections(d.get("extras", []))
     if d.get("mnemonic"):
         out += ["", "## 记忆口诀", ""] + [f"> {l}" for l in d["mnemonic"]["lines"]]
         if d["mnemonic"].get("note"):
