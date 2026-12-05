@@ -48,7 +48,7 @@ Progress:
 | **标准档** | 标准、常规 | Master table + 「一、本质 / 选型」 table + the 2–3 most important companions + glossary | Understanding a topic well enough to discuss it |
 | **详细档（default）** | 详细、完整、细致、像评测体系那样 | Full 6b document: 本质表 + every companion rated 值得补 + 原则 + 术语 + 口诀 + 来源; add a **案例走查** of the user's own project when one is known | Topics the user will actually build or lead |
 
-- Default is **详细档** — the user's finalized docs (评测体系 V3.0, Multi-Agent) are this tier. If the user names a tier, follow it.
+- **详细档 is the standard for every output** (the user fixed this on 2026-12-05): master table + every 值得补 companion. Drop to 标准档 / 精简档 only when the user explicitly asks for it in that request; never choose a lighter tier on your own to save effort.
 - **Tiers change only the companion tables. The master table is identical in every tier**: its size is set by the content, not by the tier (evaluation needed 6×18 because it has many distinct work products; Multi-Agent needed 4×12 because it is mostly judgement calls). Never split modules to look thorough.
 - State the tier in one line at the top of the reply (`按详细档输出`).
 
