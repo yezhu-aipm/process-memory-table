@@ -61,7 +61,7 @@ button[aria-pressed=true]{background:var(--stage);color:#fff;border-color:var(--
 .big td.rl{font-weight:700;color:var(--hl);width:170px}.big td.pf{font-size:15px;color:var(--mut)}
 .big td.dn{font-size:15px;width:220px}
 .big td.out{text-align:center;font-weight:700;color:var(--hl);width:190px}.big td.of{font-size:15px;color:var(--mut);width:260px}
-.big .ofc{display:none}.show .ofc{display:table-cell}
+.big .ofc{display:none}.show .ofc{display:table-cell}.big.show{min-width:1680px}
 .sm{width:100%;border-collapse:collapse;font-size:15px;background:var(--cell)}
 .sm th{background:var(--chip);text-align:start;padding:10px 12px;border:1px solid var(--line);font-size:15px}
 .sm td{padding:10px 12px;border:1px solid var(--line);vertical-align:top;white-space:pre-line}.sm td:first-child{font-weight:700}
@@ -76,7 +76,7 @@ button[aria-pressed=true]{background:var(--stage);color:#fff;border-color:var(--
 .verse p{font-size:clamp(18px,2.2vw,22px);line-height:1.7;margin:8px 0 0;font-weight:700}.verse small{display:block;margin-top:12px;color:#d9ccff;font-size:15px}
 .src{font-size:15px;color:var(--mut)}.src a{color:var(--hook)}
 @media(max-width:900px){.big td.st,.big td.md,.big td.out,.big td.rl,.big td.dn,.big td.ph{width:auto}}
-@media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}
+@media(max-width:600px){table{font-size:13px}.big.show{min-width:0}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:6.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:6em;margin-inline-start:-6.5em;color:var(--mut);font-size:12px}.stack td:empty{display:none}
  .big tr,.sm tr{border-bottom:1px solid var(--line);padding-inline:10px}.big td.st{padding:10px;border-radius:8px}.big td.md{padding:6px 10px;border-radius:6px}.big td.out{text-align:start}.show .ofc{display:flow-root}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -506,13 +506,13 @@ const ST=D.mode==='structure';
 // column spec: [header, field, cell class, highlight?]
 const COLS=ST?[['模块','module','md'],['功能','role','rl'],['要点','tips','',1],['反例','pitfalls','pf',1],['记忆钩子：'+(D.scenario||''),'hook','',1]]
              :[['工作模块','module','md'],['核心工作','work','',1],['记忆钩子：'+(D.scenario||''),'hook','',1],['关键产出','output','out'],['完成标准','done','dn']];
-const L=D.labels||{};COLS.forEach(c=>{if(L[c[1]])c[0]=L[c[1]]});
+const L=D.labels||{};const OL=L.official||'官方依据';COLS.forEach(c=>{if(L[c[1]])c[0]=L[c[1]]});
 const G=L.group||(ST?'分层':'阶段');
 const num=(k)=>ST?(ci[k-1]||k+'.'):k+'.';
 const glabel=(g,gi)=>ST?`<span class="t">${esc(g.name)}</span>`:`<span class="n">【阶段${cn[gi]||gi+1}】</span><span class="t">${esc(g.name)}</span>`;
 document.title=D.title;$('ti').textContent=D.title;$('sub').innerHTML=mk(D.subtitle);
 const PH=D.stages.some(g=>g.phase),PL=D.phaseLabel||'生命周期';if(PH)$('big').classList.add('phased');
-$('hr').innerHTML=(PH?`<th>${esc(PL)}</th>`:'')+`<th>${G}</th>`+COLS.map(c=>`<th${c[1]==='hook'?' class="h"':''}>${esc(c[0])}</th>`).join('')+'<th class="ofc">官方依据</th>';
+$('hr').innerHTML=(PH?`<th>${esc(PL)}</th>`:'')+`<th>${G}</th>`+COLS.map(c=>`<th${c[1]==='hook'?' class="h"':''}>${esc(c[0])}</th>`).join('')+`<th class="ofc">${esc(OL)}</th>`;
 const pspan={};if(PH){let cur=null;D.stages.forEach((g,gi)=>{if(g.phase!==(cur&&cur.name)){cur={name:g.phase,start:gi,n:0,note:g.phaseNote||''};pspan[gi]=cur}if(g.phaseNote)cur.note=g.phaseNote;cur.n+=g.modules.length})}
 const phcell=(gi,ri)=>{const p=pspan[gi];return PH&&ri===0&&p?`<td class="ph" rowspan="${p.n}"><span class="t">${esc(p.name)}</span>${p.note?`<span class="s">${esc(p.note)}</span>`:''}</td>`:''};
 let k=0;
@@ -527,7 +527,8 @@ if(D.mnemonic){$('vl').innerHTML=D.mnemonic.lines.map(esc).join('<br>');$('vn').
 $('src').innerHTML=(D.sources||[]).map(s=>`<li><a href="${esc(s.url)}">${esc(s.title)}</a>${s.note?`（${esc(s.note)}）`:''}</li>`).join('');
 const tb=$('big'),tg=$('tg'),msg=$('msg');
 if(!D.stages.some(g=>g.modules.some(m=>m.official)))tg.remove();
-else tg.addEventListener('click',()=>{const on=tb.classList.toggle('show');tg.setAttribute('aria-pressed',on);tg.textContent=on?'隐藏「官方依据」列':'显示「官方依据」列'});
+else{tg.textContent='显示「'+OL+'」列';}
+if(tg.style.display!=='none')tg.addEventListener('click',()=>{const on=tb.classList.toggle('show');tg.setAttribute('aria-pressed',on);tg.textContent=(on?'隐藏「':'显示「')+OL+'」列'});
 $('cp').addEventListener('click',async()=>{
  const md=s=>String(s??'').replace(/【(.+?)】/g,'**$1**').replace(/〔(.+?)〕/g,'**$1**').replace(/\|/g,'\\|');let n=0;
  let out=`| ${PH?PL+' | ':''}${G} | ${COLS.map(c=>c[0]).join(' | ')} |\n|${'---|'.repeat(COLS.length+1+(PH?1:0))}\n`;let lastP=null;

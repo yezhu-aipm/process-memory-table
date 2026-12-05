@@ -55,7 +55,7 @@ def main(path):
     labels = d.get("labels", {})
     cols = [(labels.get(k, h), k) for h, k in cols]
     if has_official:
-        cols.append(("官方依据", "official"))
+        cols.append((labels.get("official", "官方依据"), "official"))
     phased = any(g.get("phase") for g in d["stages"])
     head = ([d.get("phaseLabel", "生命周期")] if phased else []) + [labels.get("group", "分层" if structure else "阶段")] + [c[0] for c in cols]
     out += sections(d.get("pre", []))
